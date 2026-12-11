@@ -466,7 +466,7 @@
 "merged_icon_style_subtitle" = "O selector percorre os provedores un a un; Amoreado mostra dous provedores á vez, un por fila.";
 "Codex and Claude logos" = "Logotipos de Codex e Claude";
 "Alternating Codex and Claude logos" = "Alternar os logotipos de Codex e Claude";
-"merged_logo_meters_subtitle" = "A barra de cada logotipo mostra a cota coa menor porcentaxe restante. No modo alterno, o logotipo cambia cada 5 segundos.";
+"merged_logo_meters_subtitle" = "O anel mostra a porcentaxe de cota restante máis baixa. No modo alterno, o símbolo cambia cada 5 segundos.";
 "merged_icon_style_switcher" = "Selector";
 "merged_icon_style_stacked" = "Amoreado";
 "merge_icon_stacked_top_provider_title" = "Fila superior";

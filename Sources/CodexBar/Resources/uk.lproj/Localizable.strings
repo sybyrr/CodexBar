@@ -491,7 +491,7 @@
 "merged_icon_style_subtitle" = "Перемикач по черзі показує провайдерів; Стос показує двох провайдерів одночасно, кожного у своєму рядку.";
 "Codex and Claude logos" = "Логотипи Codex і Claude";
 "Alternating Codex and Claude logos" = "Чергувати логотипи Codex і Claude";
-"merged_logo_meters_subtitle" = "Смужка під кожним логотипом показує ліміт із найменшим залишком у відсотках. У режимі чергування логотип змінюється кожні 5 секунд.";
+"merged_logo_meters_subtitle" = "Кільце показує найнижчий відсоток залишку квоти. У режимі чергування символ змінюється кожні 5 секунд.";
 "merged_icon_style_switcher" = "Перемикач";
 "merged_icon_style_stacked" = "Стос";
 "merge_icon_stacked_top_provider_title" = "Верхній рядок";

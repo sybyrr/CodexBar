@@ -468,7 +468,7 @@
 "merged_icon_style_subtitle" = "“切换”逐个轮流显示各提供方；“堆叠”同时显示两个提供方,各占一行。";
 "Codex and Claude logos" = "并排显示 Codex 和 Claude 标志";
 "Alternating Codex and Claude logos" = "交替显示 Codex 和 Claude 标志";
-"merged_logo_meters_subtitle" = "每个标志下的进度条显示剩余百分比最低的限额。交替模式下每 5 秒切换一次标志。";
+"merged_logo_meters_subtitle" = "圆环显示各项限额中最低的剩余百分比。交替模式下每 5 秒切换一次图标。";
 "merged_icon_style_switcher" = "切换";
 "merged_icon_style_stacked" = "堆叠";
 "merge_icon_stacked_top_provider_title" = "上排";

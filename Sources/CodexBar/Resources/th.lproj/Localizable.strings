@@ -497,7 +497,7 @@
 "merged_icon_style_subtitle" = "ตัวสลับจะวนแสดงผู้ให้บริการทีละราย ส่วนแบบซ้อนจะแสดงผู้ให้บริการสองรายพร้อมกัน รายละแถว";
 "Codex and Claude logos" = "โลโก้ Codex และ Claude";
 "Alternating Codex and Claude logos" = "สลับโลโก้ Codex และ Claude";
-"merged_logo_meters_subtitle" = "แถบใต้โลโก้แสดงโควตาที่มีเปอร์เซ็นต์คงเหลือน้อยที่สุด ในโหมดสลับ โลโก้จะเปลี่ยนทุก 5 วินาที";
+"merged_logo_meters_subtitle" = "วงแหวนแสดงเปอร์เซ็นต์โควตาคงเหลือที่ต่ำที่สุด ในโหมดสลับ สัญลักษณ์จะเปลี่ยนทุก 5 วินาที";
 "merged_icon_style_switcher" = "ตัวสลับ";
 "merged_icon_style_stacked" = "แบบซ้อน";
 "merge_icon_stacked_top_provider_title" = "แถวบน";

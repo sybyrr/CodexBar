@@ -497,7 +497,7 @@
 "merged_icon_style_subtitle" = "تعویض‌گر بین ارائه‌دهنده‌ها یکی‌یکی می‌چرخد؛ پشته‌ای دو ارائه‌دهنده را همزمان، هرکدام در یک ردیف، نمایش می‌دهد.";
 "Codex and Claude logos" = "نشان‌های Codex و Claude";
 "Alternating Codex and Claude logos" = "نمایش نوبتی نشان‌های Codex و Claude";
-"merged_logo_meters_subtitle" = "نوار زیر هر نشان کمترین درصد سهمیهٔ باقی‌مانده را نشان می‌دهد. در حالت نوبتی، نشان هر ۵ ثانیه تغییر می‌کند.";
+"merged_logo_meters_subtitle" = "حلقه کمترین درصد سهمیهٔ باقی‌مانده را نشان می‌دهد. در حالت نوبتی، نماد هر ۵ ثانیه تغییر می‌کند.";
 "merged_icon_style_switcher" = "تعویض‌گر";
 "merged_icon_style_stacked" = "پشته‌ای";
 "merge_icon_stacked_top_provider_title" = "ردیف بالا";

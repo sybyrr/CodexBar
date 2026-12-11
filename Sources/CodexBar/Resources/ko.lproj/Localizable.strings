@@ -481,7 +481,7 @@
 "merged_icon_style_subtitle" = "전환은 공급자를 한 번에 하나씩 순환하고, 쌓기는 두 공급자를 동시에 각각 한 줄로 표시합니다.";
 "Codex and Claude logos" = "Codex와 Claude 로고 함께 표시";
 "Alternating Codex and Claude logos" = "Codex와 Claude 로고 번갈아 표시";
-"merged_logo_meters_subtitle" = "각 로고 아래에 가장 적게 남은 한도를 표시합니다. 교대 모드에서는 5초마다 로고가 바뀝니다.";
+"merged_logo_meters_subtitle" = "원형 게이지에 가장 적게 남은 한도의 잔여 비율을 표시합니다. 번갈아 표시하면 5초마다 캐릭터가 바뀝니다.";
 "merged_icon_style_switcher" = "전환";
 "merged_icon_style_stacked" = "쌓기";
 "merge_icon_stacked_top_provider_title" = "위쪽 행";

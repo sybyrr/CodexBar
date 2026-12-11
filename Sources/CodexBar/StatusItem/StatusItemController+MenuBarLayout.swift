@@ -118,7 +118,7 @@ extension StatusItemController {
         self.updateMenuBarSourceDescription(for: button, providers: providers)
         let signature = "logos|\(meters.hashValue)|\(label)|\(self.settings.menuBarLayoutGap)"
         if self.lastAppliedMergedIconRenderSignature == signature, button.image != nil { return true }
-        let image = LogoQuotaMeter.image(for: meters, icon: self.brandIcon)
+        let image = LogoQuotaMeter.image(for: meters)
         let rendered = MenuBarLayoutRenderedTitle(
             attributedTitle: NSAttributedString(string: ""),
             accessibilityLabel: label,

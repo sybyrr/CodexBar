@@ -497,7 +497,7 @@
 "merged_icon_style_subtitle" = "Değiştirici sağlayıcılar arasında tek tek geçiş yapar; Yığılmış ise iki sağlayıcıyı aynı anda, her biri kendi satırında gösterir.";
 "Codex and Claude logos" = "Codex ve Claude logoları";
 "Alternating Codex and Claude logos" = "Codex ve Claude logolarını dönüşümlü göster";
-"merged_logo_meters_subtitle" = "Her logonun altındaki çubuk, kalan yüzdesi en düşük kotayı gösterir. Dönüşümlü modda logo 5 saniyede bir değişir.";
+"merged_logo_meters_subtitle" = "Halka, kalan yüzdesi en düşük kotayı gösterir. Dönüşümlü modda simge 5 saniyede bir değişir.";
 "merged_icon_style_switcher" = "Değiştirici";
 "merged_icon_style_stacked" = "Yığılmış";
 "merge_icon_stacked_top_provider_title" = "Üst satır";

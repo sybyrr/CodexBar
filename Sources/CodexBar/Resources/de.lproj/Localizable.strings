@@ -489,7 +489,7 @@
 "merged_icon_style_subtitle" = "Der Umschalter wechselt nacheinander zwischen den Anbietern; Gestapelt zeigt zwei Anbieter gleichzeitig, jeweils in einer eigenen Zeile.";
 "Codex and Claude logos" = "Codex- und Claude-Logos";
 "Alternating Codex and Claude logos" = "Codex- und Claude-Logo im Wechsel";
-"merged_logo_meters_subtitle" = "Der Balken zeigt das Kontingent mit dem geringsten verbleibenden Anteil. Im Wechselmodus wechselt das Logo alle 5 Sekunden.";
+"merged_logo_meters_subtitle" = "Der Ring zeigt das Kontingent mit dem niedrigsten verbleibenden Prozentwert. Im Wechselmodus wechselt das Symbol alle 5 Sekunden.";
 "merged_icon_style_switcher" = "Umschalter";
 "merged_icon_style_stacked" = "Gestapelt";
 "merge_icon_stacked_top_provider_title" = "Obere Zeile";

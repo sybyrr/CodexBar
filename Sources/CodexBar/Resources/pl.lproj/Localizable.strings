@@ -499,7 +499,7 @@
 "merged_icon_style_subtitle" = "Przełącznik pokazuje dostawców po kolei; Ułożone w stosie pokazuje dwóch dostawców naraz, każdy w osobnym wierszu.";
 "Codex and Claude logos" = "Logo Codex i Claude";
 "Alternating Codex and Claude logos" = "Naprzemienne logo Codex i Claude";
-"merged_logo_meters_subtitle" = "Pasek pod każdym logo pokazuje limit z najmniejszym pozostałym odsetkiem. W trybie naprzemiennym logo zmienia się co 5 sekund.";
+"merged_logo_meters_subtitle" = "Pierścień pokazuje najniższy pozostały procent limitu. W trybie naprzemiennym symbol zmienia się co 5 sekund.";
 "merged_icon_style_switcher" = "Przełącznik";
 "merged_icon_style_stacked" = "Ułożone w stosie";
 "merge_icon_stacked_top_provider_title" = "Górny wiersz";

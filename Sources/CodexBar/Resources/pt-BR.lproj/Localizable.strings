@@ -488,7 +488,7 @@
 "merged_icon_style_subtitle" = "O alternador percorre os provedores um de cada vez; Empilhado mostra dois provedores ao mesmo tempo, cada um em uma linha.";
 "Codex and Claude logos" = "Logotipos do Codex e do Claude";
 "Alternating Codex and Claude logos" = "Alternar logotipos do Codex e do Claude";
-"merged_logo_meters_subtitle" = "A barra de cada logotipo mostra a cota com o menor percentual restante. No modo alternado, o logotipo muda a cada 5 segundos.";
+"merged_logo_meters_subtitle" = "O anel mostra o menor percentual de cota restante. No modo alternado, o símbolo muda a cada 5 segundos.";
 "merged_icon_style_switcher" = "Alternador";
 "merged_icon_style_stacked" = "Empilhado";
 "merge_icon_stacked_top_provider_title" = "Linha superior";

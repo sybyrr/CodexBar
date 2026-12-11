@@ -73,10 +73,11 @@ Stacked rows with leading window labels align their values and meters after the 
 - Menu Bar → Combined icon source offers Current selection (default), Highest usage, and Frontmost provider app. The last option follows enabled Codex, Claude, Cursor, and Antigravity desktop apps only while the merged icon is collapsed. Unknown or disabled apps fall back to the saved selection or Overview. Opening the menu preserves its provider, account, and Overview selection; focus never saves a new selection. Stacked and separate icons do not monitor focus. Monitoring uses macOS application notifications, without polling, permission prompts, or terminal-tab inspection. Existing highest-usage preferences are preserved, and the choice supports sync and portable preference transfer.
 - **Highest usage** compares quota windows, not cost or token activity. Providers without quota windows, such as Pi, are not candidates; choose **Current selection** and select the provider in the menu to keep it visible in the combined icon.
 - With **Icon & percent**, **Merge Icons**, Codex and Claude enabled, choose **Codex and Claude logos** for two
-  monochrome logos side by side, or **Alternating Codex and Claude logos** for one logo changing every five seconds.
-  Each underline shows the lowest remaining percentage among that provider’s current measured quota windows,
+  monochrome rings side by side, or **Alternating Codex and Claude logos** for one ring changing every five seconds.
+  Codex uses a terminal prompt and Claude uses a pixel character. Each ring shows the lowest remaining
+  percentage among that provider’s current measured quota windows,
   including model-specific limits. Hover for the limiting window and percentage. Unavailable usage shows a dimmed
-  logo without a bar. Rotation redraws the menu bar from existing snapshots.
+  symbol inside a dashed ring. Rotation redraws the menu bar from existing snapshots.
 - With separate icons, explicitly reordering providers in Settings reassigns CodexBar's saved menu bar slots in that order, from right to left. Recreated items retain their stable autosave and accessibility identities. Orders changed while icons are merged also update these saved slots before returning to separate icons. Ordinary refreshes and visibility recovery continue to preserve manual Command-drag placement.
 - With the automatic metric selected, switcher progress honors a provider's exhausted-quota selection before
   showing normal weekly progress. OpenCode Go's automatic percentage and switcher use the least remaining

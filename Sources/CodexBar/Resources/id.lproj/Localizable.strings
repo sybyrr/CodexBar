@@ -499,7 +499,7 @@
 "merged_icon_style_subtitle" = "Switcher berpindah antar penyedia satu per satu; Bertumpuk menampilkan dua penyedia sekaligus, masing-masing satu baris.";
 "Codex and Claude logos" = "Logo Codex dan Claude";
 "Alternating Codex and Claude logos" = "Tampilkan logo Codex dan Claude bergantian";
-"merged_logo_meters_subtitle" = "Batang di bawah setiap logo menunjukkan kuota dengan persentase tersisa terendah. Dalam mode bergantian, logo berubah setiap 5 detik.";
+"merged_logo_meters_subtitle" = "Cincin menunjukkan persentase sisa kuota terendah. Dalam mode bergantian, simbol berubah setiap 5 detik.";
 "merged_icon_style_switcher" = "Pengalih";
 "merged_icon_style_stacked" = "Bertumpuk";
 "merge_icon_stacked_top_provider_title" = "Baris atas";

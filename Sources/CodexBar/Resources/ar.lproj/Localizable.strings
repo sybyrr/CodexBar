@@ -497,7 +497,7 @@
 "merged_icon_style_subtitle" = "يتنقل المبدّل بين المزوّدين واحدًا تلو الآخر؛ يعرض المكدّس مزوّدين في آن واحد، كل منهما في صف.";
 "Codex and Claude logos" = "شعارا Codex وClaude";
 "Alternating Codex and Claude logos" = "التبديل بين شعاري Codex وClaude";
-"merged_logo_meters_subtitle" = "يعرض الشريط أسفل كل شعار أقل حصة متبقية. يتبدل الشعار كل 5 ثوانٍ في وضع التناوب.";
+"merged_logo_meters_subtitle" = "تعرض الحلقة أقل نسبة متبقية من الحصص. يتبدل الرمز كل 5 ثوانٍ في وضع التناوب.";
 "merged_icon_style_switcher" = "المبدّل";
 "merged_icon_style_stacked" = "مكدّس";
 "merge_icon_stacked_top_provider_title" = "الصف العلوي";

@@ -474,7 +474,7 @@
 "merged_icon_style_subtitle" = "El commutador recorre els proveïdors d'un en un; Apilat mostra dos proveïdors alhora, una fila cadascun.";
 "Codex and Claude logos" = "Logotips de Codex i Claude";
 "Alternating Codex and Claude logos" = "Alterna els logotips de Codex i Claude";
-"merged_logo_meters_subtitle" = "La barra de cada logotip mostra la quota amb el percentatge restant més baix. En mode altern, el logotip canvia cada 5 segons.";
+"merged_logo_meters_subtitle" = "L’anell mostra el percentatge de quota restant més baix. En mode altern, el símbol canvia cada 5 segons.";
 "merged_icon_style_switcher" = "Commutador";
 "merged_icon_style_stacked" = "Apilat";
 "merge_icon_stacked_top_provider_title" = "Fila superior";

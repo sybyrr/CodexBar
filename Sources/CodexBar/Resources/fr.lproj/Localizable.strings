@@ -491,7 +491,7 @@
 "merged_icon_style_subtitle" = "Le sélecteur bascule entre les fournisseurs un par un ; Empilé affiche deux fournisseurs à la fois, chacun sur sa ligne.";
 "Codex and Claude logos" = "Logos de Codex et Claude";
 "Alternating Codex and Claude logos" = "Alterner les logos de Codex et Claude";
-"merged_logo_meters_subtitle" = "La barre de chaque logo indique le quota dont le pourcentage restant est le plus bas. En alternance, le logo change toutes les 5 secondes.";
+"merged_logo_meters_subtitle" = "L’anneau indique le plus faible pourcentage de quota restant. En mode alterné, le symbole change toutes les 5 secondes.";
 "merged_icon_style_switcher" = "Sélecteur";
 "merged_icon_style_stacked" = "Empilé";
 "merge_icon_stacked_top_provider_title" = "Ligne du haut";

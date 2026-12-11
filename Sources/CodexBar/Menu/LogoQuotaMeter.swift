@@ -50,32 +50,83 @@ struct LogoQuotaMeter: Hashable {
     }
 
     @MainActor
-    static func image(for meters: [Self], icon: (UsageProvider) -> NSImage?) -> NSImage {
-        let width: CGFloat = 18
-        let spacing: CGFloat = 4
-        let size = NSSize(width: (width + spacing) * CGFloat(meters.count) - spacing, height: 21)
-        let logos = meters.map { icon($0.provider) }
-        let image = NSImage(size: size, flipped: false) { _ in
+    static func image(for meters: [Self]) -> NSImage {
+        let diameter: CGFloat = 18
+        let gap: CGFloat = 4
+        let width = diameter * CGFloat(meters.count) + gap * CGFloat(max(0, meters.count - 1))
+        let image = NSImage(size: NSSize(width: width, height: diameter), flipped: false) { _ in
+            guard let context = NSGraphicsContext.current?.cgContext else { return false }
             for (index, meter) in meters.enumerated() {
-                let x = CGFloat(index) * (width + spacing)
-                logos[index]?.draw(
-                    in: NSRect(x: x, y: 3, width: width, height: width),
-                    from: .zero,
-                    operation: .sourceOver,
-                    fraction: meter.remaining == nil ? 0.45 : 1)
-                guard let remaining = meter.remaining else { continue }
-                var bar = NSRect(x: x + 1, y: 0.5, width: width - 2, height: 2)
-                NSColor.black.withAlphaComponent(0.26).setFill()
-                NSBezierPath(roundedRect: bar, xRadius: 1, yRadius: 1).fill()
-                if remaining > 0 {
-                    bar.size.width *= remaining / 100
-                    NSColor.black.setFill()
-                    NSBezierPath(roundedRect: bar, xRadius: 1, yRadius: 1).fill()
+                context.saveGState()
+                context.translateBy(x: CGFloat(index) * (diameter + gap) + diameter / 2, y: diameter / 2)
+                Self.drawRing(remaining: meter.remaining, in: context)
+                context.setAlpha(meter.remaining == nil ? 0.45 : 1)
+                switch meter.provider {
+                case .codex: Self.drawTerminalPrompt(in: context)
+                case .claude: Self.drawPixelCharacter(in: context)
+                default: break
                 }
+                context.restoreGState()
             }
             return true
         }
         image.isTemplate = true
         return image
+    }
+
+    private static func drawRing(remaining: Double?, in context: CGContext) {
+        let radius: CGFloat = 8
+        let bounds = CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2)
+        context.setLineWidth(1.5)
+        context.setStrokeColor(gray: 0, alpha: 0.3)
+        if remaining == nil {
+            context.setLineDash(phase: 0, lengths: [2, 2])
+        }
+        context.strokeEllipse(in: bounds)
+        context.setLineDash(phase: 0, lengths: [])
+        guard let remaining, remaining > 0 else { return }
+        context.setStrokeColor(gray: 0, alpha: 1)
+        if remaining >= 100 {
+            context.strokeEllipse(in: bounds)
+        } else {
+            let start = CGFloat.pi / 2
+            context.setLineCap(.round)
+            context.addArc(
+                center: .zero,
+                radius: radius,
+                startAngle: start,
+                endAngle: start - 2 * .pi * CGFloat(remaining / 100),
+                clockwise: true)
+            context.strokePath()
+        }
+    }
+
+    private static func drawTerminalPrompt(in context: CGContext) {
+        context.setStrokeColor(gray: 0, alpha: 1)
+        context.setLineWidth(1.5)
+        context.setLineCap(.round)
+        context.setLineJoin(.round)
+        context.move(to: CGPoint(x: -4, y: 2.5))
+        context.addLine(to: CGPoint(x: -1.5, y: 0))
+        context.addLine(to: CGPoint(x: -4, y: -2.5))
+        context.move(to: CGPoint(x: 0.5, y: -2))
+        context.addLine(to: CGPoint(x: 4, y: -2))
+        context.strokePath()
+    }
+
+    private static func drawPixelCharacter(in context: CGContext) {
+        context.setFillColor(gray: 0, alpha: 1)
+        context.addRect(CGRect(x: -4, y: -1.5, width: 8, height: 5))
+        // Cut out the eyes so they follow the menu bar background in either appearance.
+        for x: CGFloat in [-2.5, 1.5] {
+            context.addRect(CGRect(x: x, y: 0.5, width: 1, height: 1.5))
+        }
+        context.fillPath(using: .evenOdd)
+        for x: CGFloat in [-5.5, 4] {
+            context.fill(CGRect(x: x, y: -0.5, width: 1.5, height: 1.5))
+        }
+        for x: CGFloat in [-3.5, -2, 1, 2.5] {
+            context.fill(CGRect(x: x, y: -3.5, width: 1, height: 2))
+        }
     }
 }

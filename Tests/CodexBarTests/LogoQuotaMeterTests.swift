@@ -56,14 +56,41 @@ struct LogoQuotaMeterTests {
     }
 
     @Test
+    func `the remaining half is drawn clockwise and an exhausted ring has only its track`() throws {
+        func edgeAlphas(used: Double) throws -> (left: Double, right: Double) {
+            let snapshot = UsageSnapshot(primary: self.window(used), secondary: nil, updatedAt: self.now)
+            let meter = LogoQuotaMeter(provider: .codex, snapshot: snapshot, stale: false, now: self.now)
+            let data = try #require(LogoQuotaMeter.image(for: [meter]).tiffRepresentation)
+            let bitmap = try #require(NSBitmapImageRep(data: data))
+            var left = 0.0
+            var right = 0.0
+            for y in (bitmap.pixelsHigh / 3)..<(bitmap.pixelsHigh * 2 / 3) {
+                for x in 0..<(bitmap.pixelsWide / 6) {
+                    try left += Double(#require(bitmap.colorAt(x: x, y: y)).alphaComponent)
+                    try right += Double(#require(bitmap.colorAt(x: bitmap.pixelsWide - 1 - x, y: y)).alphaComponent)
+                }
+            }
+            return (left, right)
+        }
+
+        let half = try edgeAlphas(used: 50)
+        let empty = try edgeAlphas(used: 100)
+        let full = try edgeAlphas(used: 0)
+        #expect(half.left > 0)
+        #expect(half.right > 2 * half.left)
+        #expect(half.right > 2 * empty.right)
+        #expect(full.left > 2 * half.left)
+    }
+
+    @Test
     func `the template uses equal logo slots in single and paired modes`() {
         let meters = [UsageProvider.codex, .claude].map {
             LogoQuotaMeter(provider: $0, snapshot: nil, stale: false, now: self.now)
         }
-        let icon = NSImage(size: NSSize(width: 18, height: 18))
-        let single = LogoQuotaMeter.image(for: Array(meters.prefix(1)), icon: { _ in icon })
-        let pair = LogoQuotaMeter.image(for: meters, icon: { _ in icon })
+        let single = LogoQuotaMeter.image(for: Array(meters.prefix(1)))
+        let pair = LogoQuotaMeter.image(for: meters)
         #expect(single.isTemplate && pair.isTemplate)
+        #expect(single.size == NSSize(width: 18, height: 18))
         #expect(single.size.height == pair.size.height)
         #expect(pair.size.width == 2 * single.size.width + 4)
     }

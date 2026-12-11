@@ -490,7 +490,7 @@
 "merged_icon_style_subtitle" = "Växlaren växlar mellan leverantörer en i taget; Staplad visar två leverantörer samtidigt, en rad var.";
 "Codex and Claude logos" = "Logotyper för Codex och Claude";
 "Alternating Codex and Claude logos" = "Växla mellan logotyperna för Codex och Claude";
-"merged_logo_meters_subtitle" = "Stapeln under varje logotyp visar kvoten med lägst återstående andel. Vid växling byts logotypen var femte sekund.";
+"merged_logo_meters_subtitle" = "Ringen visar den lägsta återstående kvoten i procent. I växlande läge byts symbolen var femte sekund.";
 "merged_icon_style_switcher" = "Växlare";
 "merged_icon_style_stacked" = "Staplad";
 "merge_icon_stacked_top_provider_title" = "Övre raden";

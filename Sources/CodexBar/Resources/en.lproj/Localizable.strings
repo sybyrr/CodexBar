@@ -480,7 +480,7 @@
 "merged_icon_style_subtitle" = "Switcher cycles through providers one at a time; Stacked shows two providers at once, one row each.";
 "Codex and Claude logos" = "Codex and Claude logos";
 "Alternating Codex and Claude logos" = "Alternating Codex and Claude logos";
-"merged_logo_meters_subtitle" = "Logo bars show the lowest remaining quota. Alternating logos switch every 5 seconds.";
+"merged_logo_meters_subtitle" = "The ring shows the lowest remaining quota percentage. In alternating mode, the symbol changes every 5 seconds.";
 "merged_icon_style_switcher" = "Switcher";
 "merged_icon_style_stacked" = "Stacked";
 "merge_icon_stacked_top_provider_title" = "Top row";

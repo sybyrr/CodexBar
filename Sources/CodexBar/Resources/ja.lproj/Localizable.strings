@@ -488,7 +488,7 @@
 "merged_icon_style_subtitle" = "「切り替え」はプロバイダを1つずつ順番に表示し、「積み重ね」は2つのプロバイダを同時に1行ずつ表示します。";
 "Codex and Claude logos" = "Codex と Claude のロゴを並べて表示";
 "Alternating Codex and Claude logos" = "Codex と Claude のロゴを交互に表示";
-"merged_logo_meters_subtitle" = "各ロゴの下のバーには、残りの割合が最も少ない利用枠を表示します。交互表示では5秒ごとにロゴが切り替わります。";
+"merged_logo_meters_subtitle" = "リングは残りの割合が最も少ない利用枠を示します。交互表示では5秒ごとに記号が切り替わります。";
 "merged_icon_style_switcher" = "切り替え";
 "merged_icon_style_stacked" = "積み重ね";
 "merge_icon_stacked_top_provider_title" = "上段";
