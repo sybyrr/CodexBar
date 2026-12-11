@@ -90,6 +90,11 @@ extension ProviderUsageItemID {
 }
 
 extension UsageMenuCardView.Model {
+    private var hasCodexProjectedCreditSection: Bool {
+        // Provider-specific by design: a projected Codex cap can arrive without a standalone credits snapshot.
+        self.provider == .codex && self.providerCost?.title == L("Credits")
+    }
+
     var quotaSubscriptionNotes: [String] {
         // Provider-specific by design: Codex and Claude place their plan dates beside quota windows.
         self.provider == .codex || self.provider == .claude ? self.subscriptionNotes : []
@@ -125,7 +130,7 @@ extension UsageMenuCardView.Model {
         if self.provider == .claude, self.limitResetCredits != nil {
             descriptors.append(.init(id: .claudeResetCredits, title: L("Limit Reset Credits")))
         }
-        if self.creditsText != nil {
+        if self.creditsText != nil || self.hasCodexProjectedCreditSection {
             descriptors.append(ProviderUsageItemDescriptor(
                 id: .credits,
                 title: L("Credits"),
@@ -191,11 +196,13 @@ extension UsageMenuCardView.Model {
         projected.metrics.removeAll { hiddenItemIDs.contains(.metric($0.id)) }
         if hiddenItemIDs.contains(.credits) {
             projected.creditsText = nil
+            projected.creditsSection = nil
             projected.creditsRemaining = nil
             projected.creditsProgressPercent = nil
             projected.creditsScaleText = nil
             projected.creditsHintText = nil
             projected.creditsHintCopyText = nil
+            if self.hasCodexProjectedCreditSection { projected.providerCost = nil }
         }
         // Provider-specific by design: Claude Extra usage excludes Admin API spend; reset choices stay provider-owned.
         if hiddenItemIDs.contains(.claudeExtraUsage), self.provider == .claude, let cost = self.providerCost,

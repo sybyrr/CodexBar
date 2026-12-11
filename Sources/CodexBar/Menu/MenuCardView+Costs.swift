@@ -9,32 +9,10 @@ struct ProviderCostContent: View {
 
     var body: some View {
         if self.section.presentation == .inlineValue {
-            HStack(alignment: .firstTextBaseline) {
-                Text(self.section.title)
-                    .font(.body)
-                    .fontWeight(.medium)
-                Spacer()
-                Text(self.section.spendLine).monospacedDigit()
-                    .font(.footnote)
-                    .lineLimit(1)
-            }
+            self.header(value: self.section.spendLine)
         } else {
             VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(self.section.title)
-                        .font(.body)
-                        .fontWeight(.medium)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                    if let balanceLine = self.section.balanceLine {
-                        Spacer(minLength: 8)
-                        Text(balanceLine).monospacedDigit()
-                            .font(.footnote)
-                            .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
-                            .lineLimit(1)
-                            .layoutPriority(1)
-                    }
-                }
+                self.header(value: self.section.balanceLine)
                 if let percent = self.section.displayPercent {
                     UsageProgressBar(
                         percent: percent,
@@ -60,6 +38,24 @@ struct ProviderCostContent: View {
                         .font(.footnote).foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 }
+            }
+        }
+    }
+
+    private func header(value: String?) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(self.section.title)
+                .font(.body)
+                .fontWeight(.medium)
+                .lineLimit(1)
+                .truncationMode(.tail)
+            if let value {
+                Spacer(minLength: 8)
+                Text(value).monospacedDigit()
+                    .font(.footnote)
+                    .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
+                    .lineLimit(1)
+                    .layoutPriority(1)
             }
         }
     }
@@ -155,7 +151,7 @@ extension UsageMenuCardView.Model {
             return nil
         }
         if let credits {
-            if let remaining = credits.displayRemaining {
+            if let remaining = credits.displayRemaining, remaining.isFinite {
                 return UsageFormatter.creditsString(from: remaining)
             }
             return "\(L("Credits")) · \(L("Balance")): \(L("Unavailable"))"
@@ -196,13 +192,7 @@ extension UsageMenuCardView.Model {
     static func codexCreditLimitDetail(credits: CreditsSnapshot?, now: Date) -> String? {
         guard credits?.hasWorkspaceBalance != true else { return nil }
         guard let limit = credits?.codexCreditLimit else { return nil }
-        var parts = [
-            L("%@ used", UsageFormatter.creditsNumberString(from: limit.used)),
-        ]
-        if let resetsAt = limit.resetsAt {
-            parts.append(L("resets %@", UsageFormatter.resetDescription(from: resetsAt, now: now)))
-        }
-        return parts.joined(separator: " · ")
+        return limit.resetsAt.map { L("resets %@", UsageFormatter.resetDescription(from: $0, now: now)) }
     }
 
     static func tokenUsageSection(
@@ -471,7 +461,8 @@ extension UsageMenuCardView.Model {
         style: ProviderCostMenuCardStyle,
         percentStyle: PercentStyle = .used,
         isClaudeAdminAPI: Bool = false,
-        preferredCurrencyCode: String = "auto") -> ProviderCostSection?
+        preferredCurrencyCode: String = "auto",
+        codexCredits: CreditsSnapshot? = nil) -> ProviderCostSection?
     {
         guard style != .hidden else { return nil }
         guard let cost else { return nil }
@@ -541,10 +532,6 @@ extension UsageMenuCardView.Model {
                 percentLine: nil)
         }
 
-        if style == .creditsUsage {
-            return Self.creditsUsageSection(cost: cost, percentStyle: percentStyle)
-        }
-
         if style == .apiSpend || (style == .claude && isClaudeAdminAPI) {
             let spend = formatCost(cost.used)
             let periodLabel = Self.localizedPeriodLabel(cost.period ?? "Last 30 days")
@@ -555,25 +542,13 @@ extension UsageMenuCardView.Model {
                 percentLine: nil)
         }
 
-        if style == .claude {
-            if cost.limit <= 0 {
-                guard let balance = cost.balance else {
-                    // Uncapped spend-only accounts have no quota denominator, including at zero spend.
-                    guard cost.limit == 0, cost.period == "This month", cost.used.isFinite, cost.used >= 0
-                    else { return nil }
-                    let periodLabel = Self.localizedPeriodLabel("This month")
-                    return ProviderCostSection(
-                        title: L("Extra usage"),
-                        percentUsed: nil,
-                        spendLine: "\(periodLabel): \(formatCost(cost.used))",
-                        percentLine: nil)
-                }
-                let value = formatCost(balance)
-                return .inlineBalance(
-                    title: L("Credits"),
-                    value: value,
-                    showsInProviderDetails: false)
-            }
+        if style == .claude || style == .creditsUsage {
+            return Self.subscriptionCreditsSection(
+                cost: cost,
+                denominatedInCredits: style == .creditsUsage,
+                percentStyle: percentStyle,
+                preferredCurrencyCode: preferredCurrencyCode,
+                codexCredits: codexCredits)
         }
 
         if style == .clawRouter, cost.limit <= 0 {
@@ -621,10 +596,7 @@ extension UsageMenuCardView.Model {
             percentUsed: percentUsed,
             spendLine: "\(periodLabel): \(used) / \(limit)",
             percentLine: String(format: L("%.0f%% used"), min(100, max(0, percentUsed))),
-            balanceLine: style == .claude ? cost.balance.map { "\(L("Balance")): \(formatCost($0))" } : nil,
-            personalSpendLine: personalSpendLine,
-            showsInProviderDetails: style != .claude,
-            percentStyle: style == .claude ? percentStyle : .used)
+            personalSpendLine: personalSpendLine)
     }
 
     /// Provider-specific by design: Claude cloud credits share the inline balance style of prepaid credits.
@@ -648,36 +620,7 @@ extension UsageMenuCardView.Model {
         return .inlineBalance(title: L(ClaudeCloudCreditsSnapshot.detailTitle), value: value)
     }
 
-    private static func creditsUsageSection(
-        cost: ProviderCostSnapshot,
-        percentStyle: PercentStyle) -> ProviderCostSection?
-    {
-        if cost.limit <= 0 {
-            guard let balance = cost.balance else { return nil }
-            return .inlineBalance(
-                title: L("Extra usage"),
-                value: "\(L("Balance")): \(UsageFormatter.creditsNumberString(from: balance))",
-                showsInProviderDetails: false)
-        }
-
-        let used = UsageFormatter.creditsNumberString(from: cost.used)
-        let limit = UsageFormatter.creditsNumberString(from: cost.limit)
-        let percentUsed = Self.clamped((cost.used / cost.limit) * 100)
-        let periodLabel = Self.localizedPeriodLabel(cost.period ?? "This month")
-        let balanceLine = cost.balance.map {
-            "\(L("Balance")): \(UsageFormatter.creditsNumberString(from: $0))"
-        }
-        return ProviderCostSection(
-            title: L("Extra usage"),
-            percentUsed: percentUsed,
-            spendLine: "\(periodLabel): \(used) / \(limit)",
-            percentLine: String(format: L("%.0f%% used"), min(100, max(0, percentUsed))),
-            balanceLine: balanceLine,
-            showsInProviderDetails: false,
-            percentStyle: percentStyle)
-    }
-
-    private static func localizedPeriodLabel(_ label: String) -> String {
+    static func localizedPeriodLabel(_ label: String) -> String {
         let trimmed = label.trimmingCharacters(in: .whitespacesAndNewlines)
         switch trimmed.lowercased() {
         case "last 30 days":

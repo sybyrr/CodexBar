@@ -350,6 +350,7 @@
 "language_russian" = "Русский";
 "language_vietnamese" = "Vietnamita";
 "language_indonesian" = "Indonesiano";
+"show_dock_icon_for_windows" = "Mostra l’icona nel Dock per le impostazioni e gli aggiornamenti";
 "start_at_login_title" = "Avvia all'accesso";
 "show_cost_summary_subtitle" = "Legge i log di utilizzo locali. Mostra oggi + la finestra storica selezionata nel menu.";
 "cost_summary_style_inline" = "Solo in linea";
@@ -496,6 +497,9 @@
 "merge_icons_subtitle" = "Usa un'unica icona nella barra menu con selettore provider.";
 "merged_icon_style_title" = "Stile icona combinata";
 "merged_icon_style_subtitle" = "Il selettore passa da un provider all'altro uno alla volta; Impilato mostra due provider contemporaneamente, uno per riga.";
+"Codex and Claude logos" = "Loghi di Codex e Claude";
+"Alternating Codex and Claude logos" = "Alterna i loghi di Codex e Claude";
+"merged_logo_meters_subtitle" = "La barra sotto ogni logo mostra la quota con la percentuale residua più bassa. In modalità alternata il logo cambia ogni 5 secondi.";
 "merged_icon_style_switcher" = "Selettore";
 "merged_icon_style_stacked" = "Impilato";
 "merge_icon_stacked_top_provider_title" = "Riga superiore";
@@ -512,6 +516,7 @@
 "workday_tick_appearance_high_contrast" = "Contrasto elevato";
 "show_provider_changelog_links_title" = "Mostra link changelog provider";
 "highlight_menu_cards_on_hover_title" = "Evidenzia le schede del menu al passaggio del cursore";
+"show_codex_claude_usage_charts" = "Mostra i grafici di utilizzo di Codex e Claude";
 "show_credits_extra_usage_title" = "Mostra crediti + uso extra";
 "show_credits_extra_usage_subtitle" = "Mostra crediti e utilizzo extra per i provider supportati.";
 "multi_account_layout_title" = "Layout multi-account";
@@ -1620,6 +1625,7 @@
 "Metric" = "Metrica";
 "Monitoring adds AWS charges" = "Il monitoraggio aggiunge tariffe AWS";
 "Monthly credit limit" = "Limite di utilizzo mensile Crediti";
+"Monthly cap" = "Limite mensile";
 "Most usable account" = "Account più utilizzabile";
 "My AI subscriptions · all time" = "I miei abbonamenti AI · tutta la cronologia";
 "My AI subscriptions · last %d days" = "I miei abbonamenti AI · gli ultimi giorni %d";

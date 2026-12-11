@@ -361,6 +361,7 @@
 "language_korean" = "Coreano";
 "language_italian" = "Italiano";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "Mostrar ícone no Dock para ajustes e atualizações";
 "start_at_login_title" = "Iniciar ao fazer login";
 "show_cost_summary_subtitle" = "Lê logs de uso locais. Mostra o custo de hoje + janela selecionada no menu.";
 "cost_summary_style_inline" = "Somente embutido";
@@ -485,6 +486,9 @@
 "merge_icons_subtitle" = "Usa um único ícone na barra de menus com alternador de provedores.";
 "merged_icon_style_title" = "Estilo de ícone combinado";
 "merged_icon_style_subtitle" = "O alternador percorre os provedores um de cada vez; Empilhado mostra dois provedores ao mesmo tempo, cada um em uma linha.";
+"Codex and Claude logos" = "Logotipos do Codex e do Claude";
+"Alternating Codex and Claude logos" = "Alternar logotipos do Codex e do Claude";
+"merged_logo_meters_subtitle" = "A barra de cada logotipo mostra a cota com o menor percentual restante. No modo alternado, o logotipo muda a cada 5 segundos.";
 "merged_icon_style_switcher" = "Alternador";
 "merged_icon_style_stacked" = "Empilhado";
 "merge_icon_stacked_top_provider_title" = "Linha superior";
@@ -501,6 +505,7 @@
 "workday_tick_appearance_high_contrast" = "Alto contraste";
 "show_provider_changelog_links_title" = "Mostrar links de changelog dos provedores";
 "highlight_menu_cards_on_hover_title" = "Destacar cartões do menu ao passar o cursor";
+"show_codex_claude_usage_charts" = "Mostrar gráficos de uso do Codex e do Claude";
 "show_credits_extra_usage_title" = "Mostrar créditos + uso extra";
 "show_credits_extra_usage_subtitle" = "Mostra créditos e uso extra para provedores compatíveis.";
 "multi_account_layout_title" = "Layout de múltiplas contas";
@@ -1616,6 +1621,7 @@
 "Metric" = "Métrica";
 "Monitoring adds AWS charges" = "Monitoramento adiciona cobranças AWS";
 "Monthly credit limit" = "Limite de uso mensal Créditos";
+"Monthly cap" = "Limite mensal";
 "Most usable account" = "Conta mais utilizável";
 "My AI subscriptions · all time" = "Minhas assinaturas AI · histórico completo";
 "My AI subscriptions · last %d days" = "Minhas assinaturas AI · últimos dias %d";

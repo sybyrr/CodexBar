@@ -3,12 +3,17 @@ import Foundation
 
 extension StatusItemController {
     func storeIconObservationSignature() -> String {
+        if let style = self.mergedIconPresentation.logoMeterStyle {
+            let now = Date()
+            let meters = [UsageProvider.codex, .claude].map { self.logoQuotaMeter(for: $0, now: now) }
+            return "logoMeters|\(style.rawValue)|\(meters.hashValue)"
+        }
         let showBrandPercent = self.settings.menuBarShowsBrandIconWithPercent
         let mergeIcons = self.shouldMergeIcons
         let visibleProviders = self.store.enabledProvidersForDisplay().map(\.rawValue).sorted().joined(separator: ",")
         let primaryProvider: ProviderInstanceID?
         let providers: [ProviderInstanceID]
-        if let stackedProviders = self.stackedMergeIconProvidersIfActive() {
+        if let stackedProviders = self.pairedMergeIconProvidersIfActive() {
             primaryProvider = stackedProviders.top.instanceID
             providers = [stackedProviders.top.instanceID, stackedProviders.bottom.instanceID]
         } else if mergeIcons {

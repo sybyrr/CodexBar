@@ -19,6 +19,7 @@ extension UsageMenuCardView.Model {
             "planEmphasized=\(self.planEmphasis.isEmphasized)",
             MenuCardHeightFingerprint.field("placeholder", self.placeholder),
             MenuCardHeightFingerprint.field("credits", self.creditsText),
+            "creditsSection=\(self.creditsSection?.heightFingerprint ?? "")",
             "creditsRemaining=\(self.creditsRemaining.map(String.init(describing:)) ?? "nil")",
             "creditsShowProgress=\(self.creditsShowProgress)",
             MenuCardHeightFingerprint.field("creditsHint", self.creditsHintText),

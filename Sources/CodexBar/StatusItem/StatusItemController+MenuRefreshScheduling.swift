@@ -124,8 +124,7 @@ extension StatusItemController {
 
         for provider in self.store.enabledFirstPartyProvidersForDisplay() {
             let tokenSignature = self.tokenSnapshotReadinessSignature(for: provider)
-            let usageHistoryVisible = self.store.supportsPlanUtilizationHistory(for: provider) &&
-                !self.store.shouldHidePlanUtilizationMenuItem(for: provider)
+            let usageHistoryVisible = self.showsUsageHistorySubmenu(for: provider)
             parts.append(
                 [
                     provider.rawValue,

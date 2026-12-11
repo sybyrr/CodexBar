@@ -360,6 +360,7 @@
 "language_korean" = "한국어";
 "language_italian" = "Italiano";
 "language_polish" = "폴란드어";
+"show_dock_icon_for_windows" = "설정 및 업데이트 창을 열 때 Dock에 아이콘 표시";
 "start_at_login_title" = "로그인 시 시작";
 "show_cost_summary_subtitle" = "로컬 사용량 로그를 읽습니다. 메뉴에 오늘 및 선택한 기록 범위를 표시합니다.";
 "cost_summary_style_inline" = "인라인만";
@@ -383,7 +384,7 @@
 "credential_expiry_notifications_subtitle" = "제공업체 계정에 다시 로그인해야 할 때 한 번 알립니다.";
 "credential_expiry_notification_title" = "%@에 로그인이 필요합니다";
 "credential_expiry_notification_body" = "CodexBar를 열어 계정 오류를 확인하고 다시 로그인하세요.";
-"session_quota_notifications_subtitle" = "5시간 세션 할당량이 0%에 도달할 때와 다시 사용할 수 있게 될 때 알립니다.";
+"session_quota_notifications_subtitle" = "5시간 한도이 0%에 도달할 때와 다시 사용할 수 있게 될 때 알립니다.";
 "quota_depleted_title" = "할당량 소진 및 복원";
 "quota_warning_notifications_subtitle" = "세션 또는 주간 할당량 잔여량이 설정된 임곗값을 넘으면 경고합니다.";
 "threshold_warnings_title" = "임곗값 경고";
@@ -399,23 +400,23 @@
 "quota_warning_notification_body" = "%1$@ 남음. %2$d%% %3$@ 경고 임곗값에 도달했습니다.";
 "quota_warning_notification_body_with_account" = "계정 %1$@. %2$@ 남음. %3$d%% %4$@ 경고 임곗값에 도달했습니다.";
 "predictive_pace_warnings_title" = "예측 속도 경고";
-"predictive_pace_warnings_subtitle" = "Codex 및 Claude에서 세션 또는 주간 사용 속도로 인해 재설정 전에 할당량이 소진될 수 있으면 경고합니다.";
-"confetti_on_reset_title" = "재설정 시 색종이";
-"confetti_on_reset_subtitle" = "사용량이 재설정될 때 전체 화면 색종이를 재생합니다.";
+"predictive_pace_warnings_subtitle" = "현재 사용 속도로 Codex 또는 Claude의 5시간·주간 한도가 초기화 전에 소진될 수 있으면 알립니다.";
+"confetti_on_reset_title" = "초기화 시 색종이";
+"confetti_on_reset_subtitle" = "사용량이 초기화될 때 전체 화면 색종이를 재생합니다.";
 "confetti_option_off" = "끔";
-"confetti_option_session" = "세션 재설정";
-"confetti_option_weekly" = "주간 재설정";
+"confetti_option_session" = "세션 초기화";
+"confetti_option_weekly" = "주간 초기화";
 "confetti_option_both" = "둘 다";
 "predictive_pace_warning_notification_title" = "%1$@ %2$@ 사용 속도 경고";
-"predictive_pace_warning_notification_body" = "현재 속도라면 이 할당량이 재설정 전에 %1$@ 후 소진될 수 있습니다.";
-"predictive_pace_warning_notification_body_with_account" = "계정 %1$@. 현재 속도라면 이 할당량이 재설정 전에 %2$@ 후 소진될 수 있습니다.";
+"predictive_pace_warning_notification_body" = "현재 속도라면 이 할당량이 초기화 전에 %1$@ 후 소진될 수 있습니다.";
+"predictive_pace_warning_notification_body_with_account" = "계정 %1$@. 현재 속도라면 이 할당량이 초기화 전에 %2$@ 후 소진될 수 있습니다.";
 "session_depleted_notification_title" = "%@ 세션 소진됨";
 "session_depleted_notification_body" = "0% 남음. 다시 사용할 수 있게 되면 알립니다.";
 "session_restored_notification_title" = "%@ 세션 복원됨";
 "session_restored_notification_body" = "세션 할당량을 다시 사용할 수 있습니다.";
-"limit_reset_notifications_title" = "재설정 알림";
-"limit_reset_notifications_subtitle" = "세션 또는 주간 한도가 재설정되면 어떤 공급자의 어떤 한도인지 알려줍니다.";
-"limit_reset_notification_title" = "%1$@ %2$@ 한도 재설정됨";
+"limit_reset_notifications_title" = "초기화 알림";
+"limit_reset_notifications_subtitle" = "세션 또는 주간 한도가 초기화되면 어떤 공급자의 어떤 한도인지 알려줍니다.";
+"limit_reset_notification_title" = "%1$@ %2$@ 한도 초기화됨";
 "limit_reset_notification_body" = "새 할당량을 사용할 수 있습니다.";
 "limit_reset_notification_body_with_account" = "계정 %@. 새 할당량을 사용할 수 있습니다.";
 "quota_warning_global_threshold_subtitle" = "공급자가 재정의하지 않는 한 세션 및 주간 범위의 잔여 백분율입니다.";
@@ -469,15 +470,18 @@
 "usage_bars_fill_title" = "사용량 막대 채우기";
 "usage_bars_fill_remaining" = "남은 양 기준";
 "usage_bars_fill_used" = "사용량 기준";
-"reset_times_title" = "재설정 시간";
-"reset_times_countdown" = "카운트다운";
-"reset_times_clock" = "시각";
+"reset_times_title" = "초기화 시간";
+"reset_times_countdown" = "남은 시간";
+"reset_times_clock" = "초기화 시각";
 "cost_summary_title" = "비용 요약";
 "cost_summary_off" = "끔";
 "merge_icons_title" = "아이콘 병합";
 "merge_icons_subtitle" = "공급자 전환기가 있는 단일 메뉴 막대 아이콘을 사용합니다.";
 "merged_icon_style_title" = "통합 아이콘 스타일";
 "merged_icon_style_subtitle" = "전환은 공급자를 한 번에 하나씩 순환하고, 쌓기는 두 공급자를 동시에 각각 한 줄로 표시합니다.";
+"Codex and Claude logos" = "Codex와 Claude 로고 함께 표시";
+"Alternating Codex and Claude logos" = "Codex와 Claude 로고 번갈아 표시";
+"merged_logo_meters_subtitle" = "각 로고 아래에 가장 적게 남은 한도를 표시합니다. 교대 모드에서는 5초마다 로고가 바뀝니다.";
 "merged_icon_style_switcher" = "전환";
 "merged_icon_style_stacked" = "쌓기";
 "merge_icon_stacked_top_provider_title" = "위쪽 행";
@@ -494,6 +498,7 @@
 "workday_tick_appearance_high_contrast" = "고대비";
 "show_provider_changelog_links_title" = "공급자 변경 로그 링크 표시";
 "highlight_menu_cards_on_hover_title" = "마우스를 올리면 메뉴 카드 강조";
+"show_codex_claude_usage_charts" = "Codex와 Claude 사용량 그래프 표시";
 "show_credits_extra_usage_title" = "크레딧 + 추가 사용량 표시";
 "show_credits_extra_usage_subtitle" = "지원되는 제공업체의 크레딧 및 추가 사용량을 표시합니다.";
 "multi_account_layout_title" = "다중 계정 레이아웃";
@@ -599,14 +604,14 @@
 "clear_cookie_cache" = "쿠키 캐시 지우기";
 "clear_cost_cache" = "비용 캐시 지우기";
 "section_notifications" = "알림";
-"notifications_caption" = "5시간 세션 기간에 대한 테스트 알림을 트리거합니다(소진/복원).";
+"notifications_caption" = "5시간 한도의 소진·복원 알림을 테스트합니다.";
 "post_depleted" = "소진 알림 보내기";
 "post_restored" = "복원 알림 보내기";
 "section_cli_sessions" = "CLI 세션";
 "cli_sessions_caption" = "프로브 후에도 Codex/Claude CLI 세션을 유지합니다. 기본값은 데이터가 캡처되면 종료합니다.";
 "keep_cli_sessions_alive" = "CLI 세션 유지";
 "keep_cli_sessions_alive_subtitle" = "프로브 간 종료를 건너뜁니다(디버그 전용).";
-"reset_cli_sessions" = "CLI 세션 재설정";
+"reset_cli_sessions" = "CLI 세션 초기화";
 "section_error_simulation" = "오류 시뮬레이션";
 "error_simulation_caption" = "레이아웃 테스트를 위해 메뉴 카드에 가짜 오류 메시지를 삽입합니다.";
 "set_menu_error" = "메뉴 오류 설정";
@@ -634,11 +639,11 @@
 "display_mode_percent" = "백분율";
 "display_mode_pace" = "사용 속도";
 "display_mode_both" = "둘 다";
-"display_mode_reset_time" = "재설정 시간";
+"display_mode_reset_time" = "초기화 시간";
 "display_mode_percent_desc" = "남은/사용한 백분율 표시(예: 45%)";
 "display_mode_pace_desc" = "사용 속도 표시기 표시(예: +5%)";
 "display_mode_both_desc" = "백분율과 사용 속도 모두 표시(예: 45% · +5%)";
-"display_mode_reset_time_desc" = "선택한 지표의 재설정 시간 표시(예: ↻ 오후 3:56)";
+"display_mode_reset_time_desc" = "선택한 지표의 초기화 시간 표시(예: ↻ 오후 3:56)";
 "status_operational" = "정상 작동";
 "status_degraded" = "성능 저하";
 "status_partial_outage" = "부분 장애";
@@ -704,11 +709,11 @@
 "Latest billing day" = "최근 청구일";
 "Latest billing day (%@)" = "최근 청구일(%@)";
 "%@ left" = "%@ 남음";
-"Resets %@" = "%@에 재설정";
-"Resets in %@" = "%@ 후 재설정";
-"Resets now" = "지금 재설정";
+"Resets %@" = "%@에 초기화";
+"Resets in %@" = "%@ 후 초기화";
+"Resets now" = "지금 초기화";
 "reset_tomorrow_format" = "내일 %@";
-"Lasts until reset" = "재설정까지 유지";
+"Lasts until reset" = "초기화까지 유지";
 "1.5× headroom" = "1.5배 여유";
 "Updated %@" = "%@에 업데이트됨";
 "Updated relative %@" = "%@에 업데이트됨";
@@ -1051,7 +1056,7 @@
 "language_persian" = "فارسی";
 "language_thai" = "ไทย";
 "language_galician" = "Galego";
-"Limit Reset Credits" = "한도 재설정 크레딧";
+"Limit Reset Credits" = "한도 초기화 크레딧";
 "1 available" = "1회 사용 가능";
 "%d available" = "%d회 사용 가능";
 "Expires %@" = "%@에 만료";
@@ -1134,7 +1139,7 @@
 "1 hour of usage data across 1 service" = "1시간 사용 데이터, 1개 서비스";
 "%d hours of usage data across 1 service" = "%d시간 사용 데이터, 1개 서비스";
 "1 hour of usage data across %d services" = "1시간 사용 데이터, %d개 서비스";
-"≈%d full 5h windows of weekly left · %d windows until reset" = "주간 한도 약 %d개의 전체 5시간 창 남음 · 재설정까지 %d개 창";
+"≈%d full 5h windows of weekly left · %d windows until reset" = "주간 한도 약 %d개의 전체 5시간 창 남음 · 초기화까지 %d개 창";
 "Weekly can run out ≈%d windows early" = "주간 한도가 약 %d개 창 일찍 소진될 수 있습니다";
 "Estimated: %@" = "예상: %@";
 "session_quota_estimate_value_format" = "%1$@ %2$@";
@@ -1159,7 +1164,7 @@
 "menu_bar_layout_preset" = "레이아웃 프리셋";
 "menu_bar_layout_preset_icon_percent" = "아이콘 및 백분율";
 "menu_bar_layout_preset_icon_only" = "아이콘만";
-"menu_bar_layout_preset_percent_reset" = "백분율 + 재설정";
+"menu_bar_layout_preset_percent_reset" = "백분율 + 초기화";
 "menu_bar_layout_preset_compact_stacked" = "압축 스택";
 "menu_bar_layout_preset_bars_stacked" = "진행률 막대 겹침";
 "menu_bar_layout_preset_custom" = "사용자 설정";
@@ -1197,8 +1202,8 @@
 "menu_bar_layout_token_weekly_pace" = "주간 속도";
 "menu_bar_layout_token_auto_pace" = "자동 속도";
 "menu_bar_layout_token_bar" = "사용량 막대";
-"menu_bar_layout_token_resets_in" = "재설정까지";
-"menu_bar_layout_token_reset_at" = "재설정 시각";
+"menu_bar_layout_token_resets_in" = "초기화까지";
+"menu_bar_layout_token_reset_at" = "초기화 시각";
 "menu_bar_layout_token_runs_out" = "소진";
 "menu_bar_layout_token_cost_today" = "오늘 비용";
 "menu_bar_layout_token_cost_window" = "비용 (기록 범위)";
@@ -1218,11 +1223,11 @@
 "%@ %@" = "%@ %@";
 "Usage bar unavailable" = "사용량 막대: 사용할 수 없음";
 "Usage bar, %d of 3 filled" = "사용량 막대: %d/3 채움";
-"Reset countdown unavailable" = "재설정까지: 사용할 수 없음";
-"Reset time unavailable" = "재설정 시각: 사용할 수 없음";
+"Reset countdown unavailable" = "초기화까지: 사용할 수 없음";
+"Reset time unavailable" = "초기화 시각: 사용할 수 없음";
 "Run-out estimate unavailable" = "소진: 사용할 수 없음";
 "Cost today unavailable" = "오늘 비용: 사용할 수 없음";
-"Resets" = "재설정";
+"Resets" = "초기화";
 "codex_workspaces_cost_unavailable" = "비용을 사용할 수 없음";
 "codex_workspaces_elevated_usage" = "증가한 사용량";
 "codex_workspaces_estimated_cost_short" = "예상 비용";
@@ -1354,7 +1359,7 @@
 "menu_bar_layout_conditional_name_error" = "고유한 이름을 입력하세요";
 "menu_bar_layout_conditional_used" = "사용";
 "menu_bar_layout_conditional_remaining" = "남음";
-"menu_bar_layout_conditional_metric_resets_in" = "%@ 재설정까지";
+"menu_bar_layout_conditional_metric_resets_in" = "%@ 초기화까지";
 "menu_bar_layout_conditional_metric_scoped_weekly" = "범위별 주간";
 "menu_bar_layout_conditional_duplicate" = "복제";
 "menu_bar_layout_conditional_summary" = "만약 %1$@이면 %2$@을 표시하고, 그렇지 않으면 %3$@을 표시";
@@ -1584,6 +1589,7 @@
 "Metric" = "지표";
 "Monitoring adds AWS charges" = "모니터링을 통해 AWS 요금이 추가됩니다.";
 "Monthly credit limit" = "월간 사용량 크레딧 한도";
+"Monthly cap" = "월 한도";
 "Most usable account" = "사용 가능량이 가장 많은 계정";
 "My AI subscriptions · all time" = "내 AI 구독 · 전체 기록";
 "My AI subscriptions · last %d days" = "내 AI 구독 · 지난 %d 일";
@@ -1690,9 +1696,9 @@
 "Request quota" = "할당량 요청";
 "Requesting login…" = "로그인을 요청하는 중…";
 "Required. Enter a regular API key or a Management API key here. Management keys also enable account Activity on the official OpenRouter API." = "필수입니다. 여기에 일반 API 키 또는 관리 API 키를 입력하세요. 관리 키는 공식 OpenRouter API에서 계정 활동도 활성화합니다.";
-"Reset: %@" = "재설정: %@";
-"Resets every 5 hours" = "5시간마다 재설정";
-"Resets in" = "다음 시간에 재설정됩니다.";
+"Reset: %@" = "초기화: %@";
+"Resets every 5 hours" = "5시간마다 초기화";
+"Resets in" = "초기화까지";
 "Runs out" = "예상 소진 시점";
 "Runs out in" = "소진까지 남은 시간";
 "SUBSCRIPTIONS" = "구독";
@@ -1707,8 +1713,8 @@
 "Select the provider and usage window to display." = "표시할 공급자 및 사용 창을 선택합니다.";
 "Select the provider to display in the widget." = "위젯에 표시할 공급자를 선택하세요.";
 "Select the provider to display." = "표시할 공급자를 선택하세요.";
-"Session (5-hour)" = "세션(5시간)";
-"Session and weekly usage with credits and costs." = "크레딧를 사용한 세션 및 주간 사용량과 비용.";
+"Session (5-hour)" = "5시간 한도";
+"Session and weekly usage with credits and costs." = "단기·주간 사용량, 크레딧과 비용을 표시합니다.";
 "Set the cswap executable path below." = "아래에 cswap 실행 파일 경로를 설정하세요.";
 "Set the tcr executable path below." = "아래에 tcr 실행 파일 경로를 설정하세요.";
 "Settings unavailable." = "설정을 사용할 수 없습니다.";
@@ -1750,7 +1756,7 @@
 "Usage & spend come from your console.groq.com browser session automatically. An API key is optional and only adds Enterprise Prometheus metrics." = "사용량 및 지출은 console.groq.com 브라우저 세션에서 자동으로 이루어집니다. API 키는 선택 사항이며 Enterprise Prometheus 지표만 추가합니다.";
 "Usage history chart with recent totals." = "최근 합계가 포함된 사용 내역 차트입니다.";
 "Usage limit" = "사용량 한도";
-"Usage limits and reset countdowns for one saved account." = "저장된 하나의 계정에 대한 사용 제한 및 카운트다운 재설정.";
+"Usage limits and reset countdowns for one saved account." = "저장된 계정 하나의 사용 한도와 초기화까지 남은 시간입니다.";
 "Usage widget with a provider switcher." = "공급자 전환기가 있는 사용 위젯.";
 "Usage window" = "사용량 창";
 "Use a key issued for the selected region. Changing regions leaves the other key unavailable until you switch back or replace it." = "선택한 지역에 발급된 키를 사용하세요. 지역을 변경하면 다시 전환하거나 교체할 때까지 다른 키를 사용할 수 없습니다.";
@@ -1768,7 +1774,7 @@
 "You can close this window and try again." = "이 창을 닫고 다시 시도해 보세요.";
 "ZoomMate capture" = "ZoomMate 캡처";
 "a1.small-equivalent hours" = "a1.small-등가 시간";
-"after reset" = "재설정 후";
+"after reset" = "초기화 후";
 "all" = "모두";
 "ark-... or AKLT..." = "ark-... 또는 AKLT...";
 "budget spent" = "할당량 예산이 고갈되었습니다";
@@ -1803,7 +1809,7 @@
 "org/example-org" = "org/example-org";
 "over pace" = "계획된 속도를 초과하는 사용량";
 "proj_..." = "proj_...";
-"resets %@" = "%@를 재설정합니다.";
+"resets %@" = "%@에 초기화";
 "sessionid=…; csrftoken=…" = "sessionid=…; csrftoken=…";
 "sgamp_..." = "sgamp_...";
 "sk-..." = "sk-...";
@@ -1996,7 +2002,7 @@
 "Atlas Cloud cost history is not available." = "Atlas Cloud 비용 내역을 확인할 수 없습니다.";
 "Atlas Cloud API key" = "Atlas Cloud API 키";
 "Saved in CodexBar's local config file. Or set ATLASCLOUD_API_KEY." = "CodexBar의 로컬 구성 파일에 저장됩니다. 또는 ATLASCLOUD_API_KEY를 설정하십시오.";
-"Five-hour quota" = "5시간 할당량";
+"Five-hour quota" = "5시간 한도";
 "Weekly tokens" = "주간 토큰";
 "Synthetic cost summary is not supported." = "Synthetic 비용 요약은 지원되지 않습니다.";
 "Add-on credits" = "애드온 크레딧";
@@ -2056,7 +2062,7 @@
 "Store multiple Factory Cookie or Authorization headers." = "여러 개의 Factory Cookie 또는 Authorization 헤더를 저장합니다.";
 "Cookie: … or Authorization: Bearer …" = "Cookie: … 또는 Authorization: Bearer …";
 "Standard" = "표준";
-"5-hour quota" = "5시간 할당량";
+"5-hour quota" = "5시간 한도";
 "Weekly quota" = "주간 할당량";
 "ZenMux cost history is not exposed by the Management API." = "ZenMux 비용 내역은 관리 API에 의해 공개되지 않습니다.";
 "Stored in ~/.codexbar/config.json. Standard ZenMux inference API keys are not supported." = "~/.codexbar/config.json에 저장됩니다. 표준 ZenMux 추론 API 키는 지원되지 않습니다.";
@@ -2101,7 +2107,7 @@
 "Individual" = "개인";
 "Today spend" = "오늘 지출";
 "Usage billing" = "사용량 청구";
-"Period resets" = "기간 재설정";
+"Period resets" = "기간 초기화";
 "Cached input" = "캐시된 입력";
 "Credits total" = "크레딧 합계";
 "Bonus credits left" = "보너스 크레딧 남음";
@@ -2275,7 +2281,7 @@
 "Back" = "뒤로";
 "Forward" = "앞으로";
 
-"cost_reset_inferred_tooltip" = "추정: %@에서 이 날짜를 제공하지 않습니다. 월간 지출 한도는 매월 1일 00:00 UTC에 재설정됩니다.";
+"cost_reset_inferred_tooltip" = "추정: %@에서 이 날짜를 제공하지 않습니다. 월간 지출 한도는 매월 1일 00:00 UTC에 초기화됩니다.";
 /* fal provider credentials */
 "Key with billing read access (BILLING or READONLY preset). Or set FAL_KEY." = "결제 읽기 권한이 있는 키(BILLING 또는 READONLY 프리셋). 또는 FAL_KEY를 설정하세요.";
 
@@ -2429,7 +2435,7 @@
 
 "No personal budget configured" = "개인 예산이 설정되지 않았습니다";
 
-"monthly_daily_target_format" = "재설정까지 사용할 수 있는 하루 목표: 약 %@";
+"monthly_daily_target_format" = "초기화까지 사용할 수 있는 하루 목표: 약 %@";
 
 "Trae CN" = "Trae CN";
 "Show Trae CN usage" = "Trae CN 사용량 표시";
@@ -2497,11 +2503,11 @@
 "OpenDesign billing access was denied." = "OpenDesign 결제 정보 접근이 거부되었습니다.";
 "OpenDesign request failed. Try again later." = "OpenDesign 요청에 실패했습니다. 나중에 다시 시도하세요.";
 "OpenDesign subscription usage is unavailable for this workspace." = "이 작업 공간에서는 OpenDesign 구독 사용량을 확인할 수 없습니다.";
-"upcoming_reset_notifications_title" = "재설정 전 경고";
-"upcoming_reset_notifications_subtitle" = "주간 한도가 재설정되기 전, 할당량이 남아 있을 때 Codex에 대해 경고합니다.";
-"upcoming_reset_notification_title" = "%1$@ %2$@ 한도 곧 재설정됨";
-"upcoming_reset_notification_body" = "할당량의 %1$@이(가) 아직 사용되지 않았습니다. %2$@ 후에 재설정되며 사용하지 않은 할당량은 사라집니다.";
-"upcoming_reset_notification_body_with_account" = "계정 %1$@. 할당량의 %2$@이(가) 아직 사용되지 않았습니다. %3$@ 후에 재설정되며 사용하지 않은 할당량은 사라집니다.";
+"upcoming_reset_notifications_title" = "초기화 전 경고";
+"upcoming_reset_notifications_subtitle" = "주간 한도가 초기화되기 전, 할당량이 남아 있을 때 Codex에 대해 경고합니다.";
+"upcoming_reset_notification_title" = "%1$@ %2$@ 한도 곧 초기화됨";
+"upcoming_reset_notification_body" = "할당량의 %1$@이(가) 아직 사용되지 않았습니다. %2$@ 후에 초기화되며 사용하지 않은 할당량은 사라집니다.";
+"upcoming_reset_notification_body_with_account" = "계정 %1$@. 할당량의 %2$@이(가) 아직 사용되지 않았습니다. %3$@ 후에 초기화되며 사용하지 않은 할당량은 사라집니다.";
 "Sign in to DeepSeek Platform in a Chromium-based browser for detailed usage." = "상세 사용량을 보려면 Chromium 기반 브라우저에서 DeepSeek Platform에 로그인하세요.";
 "Select a DeepSeek browser profile in Settings." = "설정에서 DeepSeek 브라우저 프로필을 선택하세요.";
 "menu_bar_layout_token_separator_glyph_accessibility" = "구분자 %@";

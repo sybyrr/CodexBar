@@ -416,7 +416,7 @@ struct CodexConsumerProjection {
     {
         switch windowMinutes {
         case self.sessionWindowMinutes:
-            L(sessionLabel)
+            localizedSessionQuotaLabel(sessionLabel, windowMinutes: windowMinutes)
         case self.weeklyWindowMinutes:
             L(weeklyLabel)
         case self.monthlyWindowMinutes:

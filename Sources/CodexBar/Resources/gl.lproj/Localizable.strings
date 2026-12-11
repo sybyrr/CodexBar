@@ -344,6 +344,7 @@
 "language_polish" = "Polaco";
 "terminal_app_title" = "Terminal predeterminado";
 "terminal_app_subtitle" = "Terminal usado pola acción Abrir terminal";
+"show_dock_icon_for_windows" = "Mostrar a icona no Dock para os axustes e as actualizacións";
 "start_at_login_title" = "Abrir ao iniciar a sesión";
 "show_cost_summary_subtitle" = "Le os rexistros de uso locais. Amosa o custo de hoxe + a xanela de historial seleccionada no menú.";
 "cost_summary_style_inline" = "Só integrado";
@@ -463,6 +464,9 @@
 "merge_icons_subtitle" = "Usa unha única icona na barra de menús cun selector de provedor.";
 "merged_icon_style_title" = "Estilo de icona combinada";
 "merged_icon_style_subtitle" = "O selector percorre os provedores un a un; Amoreado mostra dous provedores á vez, un por fila.";
+"Codex and Claude logos" = "Logotipos de Codex e Claude";
+"Alternating Codex and Claude logos" = "Alternar os logotipos de Codex e Claude";
+"merged_logo_meters_subtitle" = "A barra de cada logotipo mostra a cota coa menor porcentaxe restante. No modo alterno, o logotipo cambia cada 5 segundos.";
 "merged_icon_style_switcher" = "Selector";
 "merged_icon_style_stacked" = "Amoreado";
 "merge_icon_stacked_top_provider_title" = "Fila superior";
@@ -479,6 +483,7 @@
 "workday_tick_appearance_high_contrast" = "Contraste alto";
 "show_provider_changelog_links_title" = "Amosar as ligazóns ao rexistro de cambios do provedor";
 "highlight_menu_cards_on_hover_title" = "Resaltar as tarxetas do menú ao pasar o cursor";
+"show_codex_claude_usage_charts" = "Amosar os gráficos de uso de Codex e Claude";
 "show_credits_extra_usage_title" = "Amosar créditos + uso adicional";
 "show_credits_extra_usage_subtitle" = "Amosa créditos e uso adicional para os provedores compatibles.";
 "multi_account_layout_title" = "Disposición multiconta";
@@ -1615,6 +1620,7 @@
 "Metric" = "Métrica";
 "Monitoring adds AWS charges" = "A supervisión engade cargos AWS";
 "Monthly credit limit" = "Límite de uso mensual Créditos";
+"Monthly cap" = "Límite mensual";
 "Most usable account" = "Conta máis utilizable";
 "My AI subscriptions · all time" = "As miñas subscricións AI · historial completo";
 "My AI subscriptions · last %d days" = "As miñas subscricións de AI · últimos días de %d";

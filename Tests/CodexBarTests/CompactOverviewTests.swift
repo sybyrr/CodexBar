@@ -52,6 +52,34 @@ struct CompactOverviewTests {
         #expect(visible.providerDetails.first?.rows.first?.value == "$12.00")
     }
 
+    @Test(arguments: [UsageProvider.codex, .claude], [ResetTimeDisplayStyle.countdown, .absolute])
+    func `overview shows the quota reset and leaves manual credits in the provider card`(
+        provider: UsageProvider, style: ResetTimeDisplayStyle) throws
+    {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let reset = now.addingTimeInterval(3600)
+        var model = try Self.model(provider: provider, quotaResetsAt: reset)
+        let window = RateWindow(usedPercent: 25, windowMinutes: 300, resetsAt: reset, resetDescription: nil)
+        let resetText = try #require(UsageFormatter.resetLine(for: window, style: style, now: now))
+        model.metrics[0].resetText = resetText
+        model.limitResetCredits = .init(text: "2 available", items: [])
+        model.creditsText = "40 credits"
+
+        let overview = model.overviewQuotaPresentation(now: now)
+        #expect(overview.metrics.first?.resetText == resetText)
+        #expect(overview.limitResetCredits == nil)
+        #expect(overview.creditsText == model.creditsText)
+        #expect(model.limitResetCredits?.text == "2 available")
+        #expect(model.metrics.first?.resetText == resetText)
+        #expect(model.overviewQuotaPresentation(now: reset).metrics.first?.resetText == nil)
+    }
+
+    @Test
+    func `overview preserves a reported reset description when there is no timestamp`() throws {
+        let model = try Self.model(provider: .claude)
+        #expect(model.overviewQuotaPresentation().metrics.first?.resetText == model.metrics.first?.resetText)
+    }
+
     @Test(arguments: [UsageProvider.codex, .claude])
     func `plan dates add a row only in detailed overview when quotas are present`(provider: UsageProvider) throws {
         var model = try Self.model(provider: provider)
@@ -83,7 +111,10 @@ struct CompactOverviewTests {
             configStore: testConfigStore(suiteName: "CompactOverviewTests-\(UUID().uuidString)"))
     }
 
-    private static func model(provider: UsageProvider = .zai) throws -> UsageMenuCardView.Model {
+    private static func model(
+        provider: UsageProvider = .zai,
+        quotaResetsAt: Date? = nil) throws -> UsageMenuCardView.Model
+    {
         try UsageMenuCardView.Model(
             provider: provider,
             providerName: "Example provider",
@@ -97,6 +128,7 @@ struct CompactOverviewTests {
                 percent: 25,
                 percentStyle: .used,
                 resetText: "Resets in 2d",
+                quotaResetsAt: quotaResetsAt,
                 detailText: "Example detail",
                 detailLeftText: nil,
                 detailRightText: nil,

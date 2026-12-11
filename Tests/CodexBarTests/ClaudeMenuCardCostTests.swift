@@ -41,7 +41,7 @@ struct ClaudeMenuCardCostTests {
         let section = try #require(model.providerCost)
 
         #expect(section.title == "Credits")
-        #expect(section.spendLine == "$100.00")
+        #expect(section.spendLine == "Balance: $100.00")
         #expect(section.balanceLine == nil)
         #expect(section.percentUsed == nil)
         #expect(section.displayPercent == nil)

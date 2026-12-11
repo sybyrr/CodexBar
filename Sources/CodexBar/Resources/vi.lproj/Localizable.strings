@@ -360,6 +360,7 @@
 "language_japanese" = "Tiếng Nhật";
 "language_korean" = "Tiếng Hàn";
 "language_italian" = "Italiano";
+"show_dock_icon_for_windows" = "Hiện biểu tượng trên Dock khi mở cài đặt và cập nhật";
 "start_at_login_title" = "Bắt đầu khi đăng nhập";
 "show_cost_summary_subtitle" = "Đọc nhật ký Mức sử dụng cục bộ. Hiển thị hôm nay + cửa sổ lịch sử đã chọn trong menu.";
 "cost_summary_style_inline" = "Chỉ nội tuyến";
@@ -484,6 +485,9 @@
 "merge_icons_subtitle" = "Sử dụng một biểu tượng thanh menu duy nhất với trình chuyển đổi Nhà cung cấp.";
 "merged_icon_style_title" = "Kiểu biểu tượng kết hợp";
 "merged_icon_style_subtitle" = "Bộ chuyển đổi lần lượt hiển thị từng nhà cung cấp; Xếp chồng hiển thị hai nhà cung cấp cùng lúc, mỗi nhà cung cấp một dòng.";
+"Codex and Claude logos" = "Logo Codex và Claude";
+"Alternating Codex and Claude logos" = "Luân phiên logo Codex và Claude";
+"merged_logo_meters_subtitle" = "Thanh dưới mỗi logo hiển thị hạn mức có tỷ lệ còn lại thấp nhất. Ở chế độ luân phiên, logo thay đổi mỗi 5 giây.";
 "merged_icon_style_switcher" = "Bộ chuyển đổi";
 "merged_icon_style_stacked" = "Xếp chồng";
 "merge_icon_stacked_top_provider_title" = "Dòng trên";
@@ -500,6 +504,7 @@
 "workday_tick_appearance_high_contrast" = "Tương phản cao";
 "show_provider_changelog_links_title" = "Hiển thị Nhà cung cấp liên kết nhật ký thay đổi";
 "highlight_menu_cards_on_hover_title" = "Tô sáng thẻ menu khi rê chuột qua";
+"show_codex_claude_usage_charts" = "Hiển thị biểu đồ sử dụng Codex và Claude";
 "show_credits_extra_usage_title" = "Hiển thị tín dụng + phần Mức sử dụng";
 "show_credits_extra_usage_subtitle" = "Hiển thị tín dụng và mức sử dụng bổ sung cho các nhà cung cấp được hỗ trợ.";
 "multi_account_layout_title" = "Bố cục nhiều tài khoản";
@@ -1617,6 +1622,7 @@
 "Metric" = "Chỉ số";
 "Monitoring adds AWS charges" = "Giám sát bổ sung thêm phí AWS";
 "Monthly credit limit" = "Giới hạn sử dụng hàng tháng Tín dụng";
+"Monthly cap" = "Hạn mức hằng tháng";
 "Most usable account" = "Tài khoản hữu ích nhất";
 "My AI subscriptions · all time" = "Đăng ký AI của tôi · toàn bộ lịch sử";
 "My AI subscriptions · last %d days" = "Đăng ký AI của tôi · những ngày %d vừa qua";

@@ -8,6 +8,7 @@ struct MetricRow: View {
     let progressColor: Color
     var isRetainedMeasurement = false
     var compact = false
+    var showsOverviewReset = false
     @Environment(\.menuItemHighlighted) private var isHighlighted
 
     /// Synthetic credit lanes refresh independently of quota measurements.
@@ -19,6 +20,8 @@ struct MetricRow: View {
     var body: some View {
         let presentation = self.metric.linePresentation(title: self.title)
         let layoutPresentation = self.layoutMetric.linePresentation(title: self.title)
+        let resetText = self.showsOverviewReset || !self.compact ? presentation.resetText : nil
+        let layoutResetText = self.showsOverviewReset || self.compact ? resetText : layoutPresentation.resetText
         VStack(alignment: .leading, spacing: 6) {
             if let statusText = self.metric.statusText {
                 Text(self.title)
@@ -32,8 +35,8 @@ struct MetricRow: View {
                 MetricRowHeader(
                     title: self.title,
                     layoutTitle: self.title,
-                    resetText: self.compact ? nil : presentation.resetText,
-                    layoutResetText: self.compact ? nil : layoutPresentation.resetText,
+                    resetText: resetText,
+                    layoutResetText: layoutResetText,
                     isHighlighted: self.isHighlighted,
                     percentText: self.metric.percentLabel,
                     layoutPercentText: self.layoutMetric.percentLabel)

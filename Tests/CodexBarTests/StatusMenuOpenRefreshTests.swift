@@ -1473,6 +1473,7 @@ extension StatusMenuTests {
     func `plan utilization history arriving after open rebuilds parent menu after tracking ends`() async throws {
         self.disableMenuCardsForTesting()
         let settings = self.makeSettings()
+        settings.showCodexAndClaudeUsageCharts = true
         settings.statusChecksEnabled = false
         settings.refreshFrequency = .manual
         settings.mergeIcons = false

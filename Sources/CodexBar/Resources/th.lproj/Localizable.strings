@@ -348,6 +348,7 @@
 "language_turkish" = "Türkçe";
 "language_italian" = "อิตาเลียโน";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "แสดงไอคอนใน Dock เมื่อเปิดการตั้งค่าหรือรายการอัปเดต";
 "start_at_login_title" = "เริ่มต้นที่เข้าสู่ระบบ";
 "show_cost_summary_subtitle" = "อ่านบันทึกการใช้งานในเครื่อง แสดงวันนี้ + หน้าต่างประวัติที่เลือกในเมนู";
 "cost_summary_style_inline" = "อินไลน์เท่านั้น";
@@ -494,6 +495,9 @@
 "merge_icons_subtitle" = "ใช้ไอคอนแถบเมนูเดียวกับตัวสลับผู้ให้บริการ";
 "merged_icon_style_title" = "รูปแบบไอคอนรวม";
 "merged_icon_style_subtitle" = "ตัวสลับจะวนแสดงผู้ให้บริการทีละราย ส่วนแบบซ้อนจะแสดงผู้ให้บริการสองรายพร้อมกัน รายละแถว";
+"Codex and Claude logos" = "โลโก้ Codex และ Claude";
+"Alternating Codex and Claude logos" = "สลับโลโก้ Codex และ Claude";
+"merged_logo_meters_subtitle" = "แถบใต้โลโก้แสดงโควตาที่มีเปอร์เซ็นต์คงเหลือน้อยที่สุด ในโหมดสลับ โลโก้จะเปลี่ยนทุก 5 วินาที";
 "merged_icon_style_switcher" = "ตัวสลับ";
 "merged_icon_style_stacked" = "แบบซ้อน";
 "merge_icon_stacked_top_provider_title" = "แถวบน";
@@ -510,6 +514,7 @@
 "workday_tick_appearance_high_contrast" = "คอนทราสต์สูง";
 "show_provider_changelog_links_title" = "แสดงลิงก์บันทึกการเปลี่ยนแปลงของผู้ให้บริการ";
 "highlight_menu_cards_on_hover_title" = "ไฮไลต์การ์ดเมนูเมื่อวางเมาส์เหนือ";
+"show_codex_claude_usage_charts" = "แสดงกราฟการใช้งาน Codex และ Claude";
 "show_credits_extra_usage_title" = "แสดงเครดิต + การใช้งานเพิ่มเติม";
 "show_credits_extra_usage_subtitle" = "แสดงเครดิตและการใช้งานเพิ่มเติมสำหรับผู้ให้บริการที่รองรับ";
 "multi_account_layout_title" = "รูปแบบหลายบัญชี";
@@ -1620,6 +1625,7 @@
 "Metric" = "เมตริก";
 "Monitoring adds AWS charges" = "การตรวจสอบจะเพิ่มค่าบริการ AWS";
 "Monthly credit limit" = "ขีดจำกัดการใช้งานรายเดือน เครดิต";
+"Monthly cap" = "วงเงินรายเดือน";
 "Most usable account" = "บัญชีที่พร้อมใช้งานมากที่สุด";
 "My AI subscriptions · all time" = "การสมัครสมาชิก AI ของฉัน · ประวัติทั้งหมด";
 "My AI subscriptions · last %d days" = "การสมัครสมาชิก AI ของฉัน · วัน %d ที่ผ่านมา";

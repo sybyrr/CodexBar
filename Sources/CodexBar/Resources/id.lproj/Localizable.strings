@@ -350,6 +350,7 @@
 "language_italian" = "Italiano";
 "language_indonesian" = "Bahasa Indonesia";
 "language_polish" = "Bahasa Polandia";
+"show_dock_icon_for_windows" = "Tampilkan ikon Dock saat membuka pengaturan dan pembaruan";
 "start_at_login_title" = "Mulai saat Login";
 "show_cost_summary_subtitle" = "Membaca log penggunaan lokal. Menampilkan hari ini + jendela riwayat yang dipilih di menu.";
 "cost_summary_style_inline" = "Hanya sebaris";
@@ -496,6 +497,9 @@
 "merge_icons_subtitle" = "Gunakan satu ikon menu bar dengan pengalih penyedia.";
 "merged_icon_style_title" = "Gaya ikon gabungan";
 "merged_icon_style_subtitle" = "Switcher berpindah antar penyedia satu per satu; Bertumpuk menampilkan dua penyedia sekaligus, masing-masing satu baris.";
+"Codex and Claude logos" = "Logo Codex dan Claude";
+"Alternating Codex and Claude logos" = "Tampilkan logo Codex dan Claude bergantian";
+"merged_logo_meters_subtitle" = "Batang di bawah setiap logo menunjukkan kuota dengan persentase tersisa terendah. Dalam mode bergantian, logo berubah setiap 5 detik.";
 "merged_icon_style_switcher" = "Pengalih";
 "merged_icon_style_stacked" = "Bertumpuk";
 "merge_icon_stacked_top_provider_title" = "Baris atas";
@@ -512,6 +516,7 @@
 "workday_tick_appearance_high_contrast" = "Kontras tinggi";
 "show_provider_changelog_links_title" = "Tampilkan tautan changelog penyedia";
 "highlight_menu_cards_on_hover_title" = "Sorot kartu menu saat kursor diarahkan";
+"show_codex_claude_usage_charts" = "Tampilkan grafik penggunaan Codex dan Claude";
 "show_credits_extra_usage_title" = "Tampilkan kredit + penggunaan ekstra";
 "show_credits_extra_usage_subtitle" = "Tampilkan kredit dan penggunaan tambahan untuk penyedia yang didukung.";
 "multi_account_layout_title" = "Tata letak multi-akun";
@@ -1620,6 +1625,7 @@
 "Metric" = "Metrik";
 "Monitoring adds AWS charges" = "Pemantauan menambahkan biaya AWS";
 "Monthly credit limit" = "Batas penggunaan bulanan Kredit";
+"Monthly cap" = "Batas bulanan";
 "Most usable account" = "Akun yang paling dapat digunakan";
 "My AI subscriptions · all time" = "Langganan AI saya · seluruh riwayat";
 "My AI subscriptions · last %d days" = "Langganan AI saya · %d hari terakhir";

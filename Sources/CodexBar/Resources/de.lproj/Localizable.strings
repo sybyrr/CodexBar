@@ -362,6 +362,7 @@
 "language_italian" = "Italiano";
 "language_indonesian" = "Indonesisch";
 "language_polish" = "Polnisch";
+"show_dock_icon_for_windows" = "Dock-Symbol für Einstellungen und Updates anzeigen";
 "start_at_login_title" = "Beim Login starten";
 "show_cost_summary_subtitle" = "Liest lokale Nutzungsprotokolle. Zeigt heute + das gewählte Verlaufsfenster im Menü.";
 "cost_summary_style_inline" = "Nur Inline";
@@ -486,6 +487,9 @@
 "merge_icons_subtitle" = "Verwenden Sie ein einzelnes Menüleistensymbol mit einem Anbieter-Umschalter.";
 "merged_icon_style_title" = "Kombinierter Symbolstil";
 "merged_icon_style_subtitle" = "Der Umschalter wechselt nacheinander zwischen den Anbietern; Gestapelt zeigt zwei Anbieter gleichzeitig, jeweils in einer eigenen Zeile.";
+"Codex and Claude logos" = "Codex- und Claude-Logos";
+"Alternating Codex and Claude logos" = "Codex- und Claude-Logo im Wechsel";
+"merged_logo_meters_subtitle" = "Der Balken zeigt das Kontingent mit dem geringsten verbleibenden Anteil. Im Wechselmodus wechselt das Logo alle 5 Sekunden.";
 "merged_icon_style_switcher" = "Umschalter";
 "merged_icon_style_stacked" = "Gestapelt";
 "merge_icon_stacked_top_provider_title" = "Obere Zeile";
@@ -502,6 +506,7 @@
 "workday_tick_appearance_high_contrast" = "Hoher Kontrast";
 "show_provider_changelog_links_title" = "Links zum Änderungsprotokoll des Anbieters anzeigen";
 "highlight_menu_cards_on_hover_title" = "Menükarten beim Darüberfahren hervorheben";
+"show_codex_claude_usage_charts" = "Nutzungsdiagramme für Codex und Claude anzeigen";
 "show_credits_extra_usage_title" = "Credits + zusätzliche Nutzung anzeigen";
 "show_credits_extra_usage_subtitle" = "Zeigt Guthaben und zusätzliche Nutzung für unterstützte Anbieter.";
 "multi_account_layout_title" = "Layout für mehrere Konten";
@@ -1616,6 +1621,7 @@
 "Metric" = "Kennzahl";
 "Monitoring adds AWS charges" = "Für die Überwachung fallen AWS-Gebühren an";
 "Monthly credit limit" = "Monatliches Nutzungskreditlimit";
+"Monthly cap" = "Monatslimit";
 "Most usable account" = "Am besten verwendbares Konto";
 "My AI subscriptions · all time" = "Meine KI-Abonnements · gesamter Verlauf";
 "My AI subscriptions · last %d days" = "Meine KI-Abonnements · letzte %d Tage";

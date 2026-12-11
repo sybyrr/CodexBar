@@ -331,6 +331,7 @@
 "language_turkish" = "Türkçe";
 "language_italian" = "Italiano";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "Show Dock icon for Settings and updates";
 "start_at_login_title" = "Start at login";
 "show_cost_summary_subtitle" = "Reads local usage logs. Shows today + the selected history window in the menu.";
 "cost_summary_style_inline" = "Inline only";
@@ -477,6 +478,9 @@
 "merge_icons_subtitle" = "Use a single menu bar icon with a provider switcher.";
 "merged_icon_style_title" = "Combined icon style";
 "merged_icon_style_subtitle" = "Switcher cycles through providers one at a time; Stacked shows two providers at once, one row each.";
+"Codex and Claude logos" = "Codex and Claude logos";
+"Alternating Codex and Claude logos" = "Alternating Codex and Claude logos";
+"merged_logo_meters_subtitle" = "Logo bars show the lowest remaining quota. Alternating logos switch every 5 seconds.";
 "merged_icon_style_switcher" = "Switcher";
 "merged_icon_style_stacked" = "Stacked";
 "merge_icon_stacked_top_provider_title" = "Top row";
@@ -493,6 +497,7 @@
 "workday_tick_appearance_high_contrast" = "High contrast";
 "show_provider_changelog_links_title" = "Show provider changelog links";
 "highlight_menu_cards_on_hover_title" = "Highlight menu cards on hover";
+"show_codex_claude_usage_charts" = "Show Codex and Claude usage charts";
 "show_credits_extra_usage_title" = "Show optional credits, spending & billing details";
 "show_credits_extra_usage_subtitle" = "Applies across providers. Individual visibility settings still apply. Codex and Claude limit reset credits and plan dates are controlled separately.";
 "multi_account_layout_title" = "Multi-account layout";
@@ -1621,6 +1626,7 @@
 "Metric" = "Metric";
 "Monitoring adds AWS charges" = "Monitoring adds AWS charges";
 "Monthly credit limit" = "Monthly credit limit";
+"Monthly cap" = "Monthly cap";
 "Most usable account" = "Most usable account";
 "My AI subscriptions · all time" = "My AI subscriptions · all time";
 "My AI subscriptions · last %d days" = "My AI subscriptions · last %d days";

@@ -7,7 +7,7 @@ extension StatusItemController {
             source: self.settings.unifiedIconSource,
             focusedProvider: nil,
             isMergedMenuOpen: self.isMergedMenuOpen,
-            isStacked: self.stackedMergeIconProvidersIfActive() != nil)
+            isStacked: self.pairedMergeIconProvidersIfActive() != nil)
         let current = self.settings.mergedMenuLastSelectedWasOverview ? nil : self.selectedMenuProvider
         guard let provider = context.nextProvider(
             after: current ?? self.primaryProviderForUnifiedIcon(),

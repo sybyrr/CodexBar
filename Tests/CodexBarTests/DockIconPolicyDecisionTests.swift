@@ -3,6 +3,22 @@ import Testing
 
 struct DockIconPolicyDecisionTests {
     @Test
+    func `Dock presence for windows is opt in and responds to preference changes`() {
+        let defaults = InMemoryUserDefaults()
+        func showsDockIcon(presenting: Bool, retaining: Bool) -> Bool {
+            DockIconPolicyDecision.shouldShowDockIcon(defaults: defaults, presenting: presenting, retaining: retaining)
+        }
+        #expect(!showsDockIcon(presenting: true, retaining: false))
+        #expect(!showsDockIcon(presenting: false, retaining: true))
+        defaults.set(true, forKey: DockIconPolicyDecision.showDockIconForWindowsKey)
+        #expect(showsDockIcon(presenting: true, retaining: false))
+        #expect(showsDockIcon(presenting: false, retaining: true))
+        #expect(!showsDockIcon(presenting: false, retaining: false))
+        defaults.set(false, forKey: DockIconPolicyDecision.showDockIconForWindowsKey)
+        #expect(!showsDockIcon(presenting: true, retaining: true))
+    }
+
+    @Test
     func `settings window requires regular activation policy`() {
         let ownedSettings = self.window(identifier: SettingsWindowIdentity.identifier)
         let hostedSettings = self.window(identifier: "future-settings-identifier", isKnownSettingsWindow: true)

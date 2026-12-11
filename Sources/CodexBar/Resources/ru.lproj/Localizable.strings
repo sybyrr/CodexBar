@@ -365,6 +365,7 @@
 "language_turkish" = "Türkçe";
 "language_italian" = "Italiano";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "Показывать значок в Dock для окон настроек и обновлений";
 "start_at_login_title" = "Запускать при входе";
 "show_cost_summary_subtitle" = "Читает локальные журналы использования. Показывает в меню сегодняшние расходы и выбранное окно истории.";
 "cost_summary_style_inline" = "Только в строке";
@@ -489,6 +490,9 @@
 "merge_icons_subtitle" = "Использовать один значок в строке меню с переключателем провайдеров.";
 "merged_icon_style_title" = "Стиль объединённого значка";
 "merged_icon_style_subtitle" = "Переключатель показывает провайдеров по очереди; Стопка показывает двух провайдеров одновременно, каждый в своей строке.";
+"Codex and Claude logos" = "Логотипы Codex и Claude";
+"Alternating Codex and Claude logos" = "Чередовать логотипы Codex и Claude";
+"merged_logo_meters_subtitle" = "Полоса под каждым логотипом показывает лимит с наименьшим остатком в процентах. При чередовании логотип меняется каждые 5 секунд.";
 "merged_icon_style_switcher" = "Переключатель";
 "merged_icon_style_stacked" = "Стопка";
 "merge_icon_stacked_top_provider_title" = "Верхняя строка";
@@ -505,6 +509,7 @@
 "workday_tick_appearance_high_contrast" = "Высокий контраст";
 "show_provider_changelog_links_title" = "Показывать ссылки на журналы изменений провайдеров";
 "highlight_menu_cards_on_hover_title" = "Подсвечивать карточки меню при наведении";
+"show_codex_claude_usage_charts" = "Показывать графики использования Codex и Claude";
 "show_credits_extra_usage_title" = "Показывать кредиты и доп. использование";
 "show_credits_extra_usage_subtitle" = "Показывать кредиты и дополнительное использование для поддерживаемых провайдеров.";
 "multi_account_layout_title" = "Макет нескольких аккаунтов";
@@ -1617,6 +1622,7 @@
 "Metric" = "Показатель";
 "Monitoring adds AWS charges" = "Мониторинг добавляет расходы AWS";
 "Monthly credit limit" = "Ежемесячный лимит использования Кредиты";
+"Monthly cap" = "Месячный лимит";
 "Most usable account" = "Самый полезный аккаунт";
 "My AI subscriptions · all time" = "Мои подписки на AI · вся история";
 "My AI subscriptions · last %d days" = "Мои подписки на AI · последние дни %d";

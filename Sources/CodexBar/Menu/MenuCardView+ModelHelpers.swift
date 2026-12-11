@@ -382,6 +382,23 @@ extension UsageMenuCardView.Model {
         !compact || self.metrics.isEmpty
     }
 
+    var showsQuotaResetTimesInOverview: Bool {
+        // Provider-specific by design: Overview shows automatic quota resets for the two subscription cards.
+        self.provider == .codex || self.provider == .claude
+    }
+
+    func overviewQuotaPresentation(now: Date = .now) -> Self {
+        guard self.showsQuotaResetTimesInOverview else { return self }
+        var overview = self
+        overview.limitResetCredits = nil
+        for index in overview.metrics.indices {
+            if let reset = overview.metrics[index].quotaResetsAt, reset <= now {
+                overview.metrics[index].resetText = nil
+            }
+        }
+        return overview
+    }
+
     var creditsOnlyInlineUsageDashboard: Bool {
         self.creditsText != nil &&
             self.throughput == nil &&
@@ -434,6 +451,7 @@ extension UsageMenuCardView.Model {
               self.providerDetails == candidate.providerDetails,
               (self.openAIAPIUsage == nil) == (candidate.openAIAPIUsage == nil),
               self.creditsShowProgress == candidate.creditsShowProgress,
+              Self.hasCompatibleProviderCostLayout(self.creditsSection, candidate.creditsSection),
               Self.hasCompatibleCreditsLayout(
                   currentText: self.creditsText,
                   currentRemaining: self.creditsRemaining,
@@ -1037,6 +1055,7 @@ extension UsageMenuCardView.Model {
                 percentStyle: percentStyle,
                 statusText: statusText,
                 resetText: usageKnown ? resetText : nil,
+                quotaResetsAt: usageKnown ? namedWindow.window.resetsAt : nil,
                 detailText: usageKnown ? detailText : nil,
                 detailLeftText: detailLeftText,
                 detailRightText: usageKnown ? paceDetail?.rightLabel : nil,

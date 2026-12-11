@@ -348,6 +348,7 @@
 "language_turkish" = "تركجه";
 "language_italian" = "إيطاليانو";
 "language_polish" = "بولسكي";
+"show_dock_icon_for_windows" = "إظهار أيقونة في Dock للإعدادات والتحديثات";
 "start_at_login_title" = "ابدأ عند تسجيل الدخول";
 "show_cost_summary_subtitle" = "يقرأ سجلات الاستخدام المحلية. يعرض اليوم + نافذة التاريخ المحددة في القائمة.";
 "cost_summary_style_inline" = "مضمن فقط";
@@ -494,6 +495,9 @@
 "merge_icons_subtitle" = "استخدم أيقونة شريط قائمة واحدة مع محول المزود.";
 "merged_icon_style_title" = "نمط الأيقونة المدمجة";
 "merged_icon_style_subtitle" = "يتنقل المبدّل بين المزوّدين واحدًا تلو الآخر؛ يعرض المكدّس مزوّدين في آن واحد، كل منهما في صف.";
+"Codex and Claude logos" = "شعارا Codex وClaude";
+"Alternating Codex and Claude logos" = "التبديل بين شعاري Codex وClaude";
+"merged_logo_meters_subtitle" = "يعرض الشريط أسفل كل شعار أقل حصة متبقية. يتبدل الشعار كل 5 ثوانٍ في وضع التناوب.";
 "merged_icon_style_switcher" = "المبدّل";
 "merged_icon_style_stacked" = "مكدّس";
 "merge_icon_stacked_top_provider_title" = "الصف العلوي";
@@ -510,6 +514,7 @@
 "workday_tick_appearance_high_contrast" = "تباين عالٍ";
 "show_provider_changelog_links_title" = "اعرض روابط سجل التغييرات لمزود الخدمة";
 "highlight_menu_cards_on_hover_title" = "تمييز بطاقات القائمة عند تمرير المؤشر";
+"show_codex_claude_usage_charts" = "عرض مخططات استخدام Codex وClaude";
 "show_credits_extra_usage_title" = "اعتمادات العرض + الاستخدام الإضافي";
 "show_credits_extra_usage_subtitle" = "عرض الأرصدة والاستخدام الإضافي لموفري الخدمات المدعومين.";
 "multi_account_layout_title" = "تخطيط الحسابات المتعددة";
@@ -1620,6 +1625,7 @@
 "Metric" = "المؤشر";
 "Monitoring adds AWS charges" = "تضيف المراقبة رسوم AWS";
 "Monthly credit limit" = "حد الاستخدام الشهري الاعتمادات";
+"Monthly cap" = "الحد الشهري";
 "Most usable account" = "الحساب الأكثر قابلية للاستخدام";
 "My AI subscriptions · all time" = "اشتراكاتي في AI · التاريخ بأكمله";
 "My AI subscriptions · last %d days" = "اشتراكاتي في AI · آخر أيام %d";

@@ -361,6 +361,7 @@
 "language_korean" = "韓国語";
 "language_italian" = "イタリア語";
 "language_polish" = "ポーランド語";
+"show_dock_icon_for_windows" = "設定やアップデートのウインドウを開いたときにDockにアイコンを表示";
 "start_at_login_title" = "ログイン時に起動";
 "show_cost_summary_subtitle" = "ローカルの使用ログを読み取り、今日分と選択した履歴期間をメニューに表示します。";
 "cost_summary_style_inline" = "インラインのみ";
@@ -485,6 +486,9 @@
 "merge_icons_subtitle" = "プロバイダ切替付きの単一のメニューバーアイコンを使用します。";
 "merged_icon_style_title" = "結合アイコンのスタイル";
 "merged_icon_style_subtitle" = "「切り替え」はプロバイダを1つずつ順番に表示し、「積み重ね」は2つのプロバイダを同時に1行ずつ表示します。";
+"Codex and Claude logos" = "Codex と Claude のロゴを並べて表示";
+"Alternating Codex and Claude logos" = "Codex と Claude のロゴを交互に表示";
+"merged_logo_meters_subtitle" = "各ロゴの下のバーには、残りの割合が最も少ない利用枠を表示します。交互表示では5秒ごとにロゴが切り替わります。";
 "merged_icon_style_switcher" = "切り替え";
 "merged_icon_style_stacked" = "積み重ね";
 "merge_icon_stacked_top_provider_title" = "上段";
@@ -501,6 +505,7 @@
 "workday_tick_appearance_high_contrast" = "高コントラスト";
 "show_provider_changelog_links_title" = "プロバイダの変更履歴リンクを表示";
 "highlight_menu_cards_on_hover_title" = "ホバー時にメニューカードをハイライト";
+"show_codex_claude_usage_charts" = "Codex と Claude の使用状況グラフを表示";
 "show_credits_extra_usage_title" = "クレジットと追加使用量を表示";
 "show_credits_extra_usage_subtitle" = "対応プロバイダーのクレジットと追加使用量を表示します。";
 "multi_account_layout_title" = "複数アカウントのレイアウト";
@@ -1616,6 +1621,7 @@
 "Metric" = "指標";
 "Monitoring adds AWS charges" = "モニタリングにより AWS の料金が追加される";
 "Monthly credit limit" = "月間使用量 クレジット 制限";
+"Monthly cap" = "月間上限";
 "Most usable account" = "最も使えるアカウント";
 "My AI subscriptions · all time" = "私の AI サブスクリプション · 全履歴";
 "My AI subscriptions · last %d days" = "私の AI サブスクリプション · 過去 %d 日間";

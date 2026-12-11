@@ -364,6 +364,7 @@
 "language_turkish" = "Türkçe";
 "language_indonesian" = "Indonesisch";
 "language_polish" = "Pools";
+"show_dock_icon_for_windows" = "Toon Dock-symbool voor instellingen en updates";
 "start_at_login_title" = "Begin bij Inloggen";
 "show_cost_summary_subtitle" = "Leest lokale gebruikslogboeken. Toont vandaag + het geselecteerde geschiedenisvenster in het menu.";
 "cost_summary_style_inline" = "Alleen inline";
@@ -488,6 +489,9 @@
 "merge_icons_subtitle" = "Gebruik één menubalkpictogram met een providerwisselaar.";
 "merged_icon_style_title" = "Gecombineerde pictogramstijl";
 "merged_icon_style_subtitle" = "Wisselaar doorloopt providers één voor één; Gestapeld toont twee providers tegelijk, elk op een eigen regel.";
+"Codex and Claude logos" = "Logo’s van Codex en Claude";
+"Alternating Codex and Claude logos" = "Logo’s van Codex en Claude afwisselen";
+"merged_logo_meters_subtitle" = "De balk onder elk logo toont het quotum met het laagste resterende percentage. Bij afwisselende weergave wisselt het logo elke 5 seconden.";
 "merged_icon_style_switcher" = "Wisselaar";
 "merged_icon_style_stacked" = "Gestapeld";
 "merge_icon_stacked_top_provider_title" = "Bovenste rij";
@@ -504,6 +508,7 @@
 "workday_tick_appearance_high_contrast" = "Hoog contrast";
 "show_provider_changelog_links_title" = "Toon provider changelog-links";
 "highlight_menu_cards_on_hover_title" = "Menukaarten markeren bij aanwijzen";
+"show_codex_claude_usage_charts" = "Gebruiksgrafieken voor Codex en Claude tonen";
 "show_credits_extra_usage_title" = "Toon credits + extra gebruik";
 "show_credits_extra_usage_subtitle" = "Toon tegoeden en extra gebruik voor ondersteunde providers.";
 "multi_account_layout_title" = "Indeling voor meerdere accounts";
@@ -1615,6 +1620,7 @@
 "Metric" = "Metriek";
 "Monitoring adds AWS charges" = "Monitoring voegt AWS-kosten toe";
 "Monthly credit limit" = "Maandelijks gebruik Kredieten-limiet";
+"Monthly cap" = "Maandlimiet";
 "Most usable account" = "Meest bruikbare account";
 "My AI subscriptions · all time" = "Mijn AI-abonnementen · volledige geschiedenis";
 "My AI subscriptions · last %d days" = "Mijn AI-abonnementen · de afgelopen %d-dagen";

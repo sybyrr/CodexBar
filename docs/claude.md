@@ -446,8 +446,9 @@ meter and CLI text omits the cap denominator. Existing extra-usage visibility co
 
 For Claude spend-only accounts, positive monthly caps use the shared usage-window presentation: one Meter bar,
 with Auto, Extra usage, and the card using the same cap percentage and reset. The card retains its spend/limit and
-prepaid-balance caption. Accounts with quota windows keep their separate Extra usage section, including in the
-menu-card-sections layout. Uncapped balances keep their compact Credits row; Admin API spend is unchanged.
+prepaid-balance caption. Accounts with quota windows show a separate Credits section with the reported balance
+and monthly spend against the cap. The bar and percentage both follow the menu’s used or remaining setting.
+A prepaid balance on its own appears on one line.
 Extra usage still follows its existing visibility choice and the global optional-usage switch. Pace follows the
 existing pace setting, independently of redeemable Limit Reset Credits.
 The provider switcher also uses this cap when normal quotas are unavailable; a real session or weekly quota

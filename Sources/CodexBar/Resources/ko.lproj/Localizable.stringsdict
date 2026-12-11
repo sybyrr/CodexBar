@@ -24,9 +24,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>d</string>
       <key>one</key>
-      <string>재설정까지 %d개 창</string>
+      <string>초기화까지 %d개 창</string>
       <key>other</key>
-      <string>재설정까지 %d개 창</string>
+      <string>초기화까지 %d개 창</string>
     </dict>
   </dict>
   <key>Weekly can run out ≈%d windows early</key>

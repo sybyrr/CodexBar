@@ -316,6 +316,11 @@ extension SettingsStore {
         set { self.setDefault(\.highlightMenuCardsOnHover, newValue, key: "highlightMenuCardsOnHover") }
     }
 
+    var showCodexAndClaudeUsageCharts: Bool {
+        get { self.defaultsState.showCodexAndClaudeUsageCharts }
+        set { self.setDefault(\.showCodexAndClaudeUsageCharts, newValue, key: "showCodexAndClaudeUsageCharts") }
+    }
+
     var menuBarShowsBrandIconWithPercent: Bool {
         get { self.defaultsState.menuBarShowsBrandIconWithPercent }
         set { self.setDefault(\.menuBarShowsBrandIconWithPercent, newValue, key: "menuBarShowsBrandIconWithPercent") }
@@ -931,6 +936,11 @@ extension SettingsStore {
     var switcherShowsIcons: Bool {
         get { self.defaultsState.switcherShowsIcons }
         set { self.setDefault(\.switcherShowsIcons, newValue, key: "switcherShowsIcons") }
+    }
+
+    var mergedLogoMeterStyleRaw: String? {
+        get { self.defaultsState.mergedLogoMeterStyleRaw }
+        set { self.setOptionalDefault(\.mergedLogoMeterStyleRaw, newValue, key: "mergedLogoMeterStyle") }
     }
 
     var mergeIconsStacked: Bool {

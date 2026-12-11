@@ -38,12 +38,15 @@ struct MenuCardModelCodexBusinessCreditsTests {
         #expect(UsageMenuCardView.Model.creditsScaleText(credits: credits) != nil)
     }
 
-    @Test(arguments: [false, true])
-    func `workspace balance omits the invented token progress scale`(balanceIsWorkspace: Bool) throws {
+    @Test(arguments: [false, true], [0.0, 1234.5])
+    func `personal and workspace balances use a single amount without a token scale`(
+        balanceIsWorkspace: Bool,
+        balance: Double) throws
+    {
         let now = Date()
         let metadata = try #require(ProviderDefaults.metadata[.codex])
         let credits = CreditsSnapshot(
-            remaining: 1234,
+            remaining: balance,
             events: [],
             updatedAt: now,
             creditsAvailable: true,
@@ -67,8 +70,18 @@ struct MenuCardModelCodexBusinessCreditsTests {
             hidePersonalInfo: false,
             now: now))
 
-        #expect(model.creditsRemaining == 1234)
-        #expect(model.creditsShowProgress == !balanceIsWorkspace)
+        #expect(model.creditsRemaining == balance)
+        #expect(!model.creditsShowProgress)
+        #expect(model.creditsProgressPercent == nil)
+        #expect(model.creditsScaleText == nil)
+        let section = try #require(model.creditsSection)
+        #expect(section.title == "Credits")
+        #expect(section.presentation == .inlineValue)
+        #expect(section.spendLine == L(
+            "%@: %@ credits",
+            L("Balance"),
+            UsageFormatter.creditsNumberString(from: balance)))
+        #expect(model.providerCost == nil)
         var changedProgress = model
         changedProgress.creditsShowProgress.toggle()
         #expect(!model.hasCompatibleTrackedLayout(with: changedProgress))
@@ -232,8 +245,8 @@ struct MenuCardModelCodexBusinessCreditsTests {
             progressColor: model.progressColor,
             isRetainedMeasurement: model.showsRetainedMeasurement)
         #expect(row.barTint == model.progressColor)
-        #expect(extraUsage.title == "Extra usage")
-        #expect(extraUsage.spendLine == "Monthly credit limit: 27 / 1000")
+        #expect(extraUsage.title == "Credits")
+        #expect(extraUsage.spendLine == "Monthly cap: 27 / 1000")
         #expect(extraUsage.percentLine == "3% used")
         #expect(extraUsage.percentUsed == 2.7)
         #expect(monthly.dailyTargetText == nil)
@@ -355,11 +368,12 @@ struct MenuCardModelCodexBusinessCreditsTests {
             hidePersonalInfo: false,
             now: now))
 
-        let extraUsage = try #require(model.providerCost)
-        #expect(extraUsage.title == "Extra usage")
-        #expect(extraUsage.spendLine == "Monthly credit limit: 120 / 400")
+        #expect(model.providerCost == nil)
+        let extraUsage = try #require(model.creditsSection)
+        #expect(extraUsage.title == "Credits")
+        #expect(extraUsage.spendLine == "Monthly cap: 120 / 400")
         #expect(extraUsage.percentLine == "30% used")
-        #expect(extraUsage.balanceLine == "Balance: 50")
+        #expect(extraUsage.balanceLine == "Balance: 50 credits")
         #expect(model.metrics.contains { $0.id == "monthly" } == false)
     }
 
@@ -406,8 +420,8 @@ struct MenuCardModelCodexBusinessCreditsTests {
             now: now))
 
         let extraUsage = try #require(model.providerCost)
-        #expect(extraUsage.title == "Extra usage")
-        #expect(extraUsage.spendLine == "Balance: 14.5")
+        #expect(extraUsage.title == "Credits")
+        #expect(extraUsage.spendLine == "Balance: 14.5 credits")
         #expect(extraUsage.percentUsed == nil)
         #expect(extraUsage.balanceLine == nil)
     }

@@ -364,6 +364,7 @@
 "language_italian" = "Italiano";
 "language_indonesian" = "Indonesiska";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "Visa en symbol i Dock för inställningar och uppdateringar";
 "start_at_login_title" = "Starta vid inloggning";
 "show_cost_summary_subtitle" = "Läser lokala användningsloggar. Visar idag och valt historikfönster i menyn.";
 "cost_summary_style_inline" = "Endast inbäddad";
@@ -487,6 +488,9 @@
 "merge_icons_subtitle" = "Använd en enda menyradsikon med leverantörsväxlare.";
 "merged_icon_style_title" = "Kombinerad ikonstil";
 "merged_icon_style_subtitle" = "Växlaren växlar mellan leverantörer en i taget; Staplad visar två leverantörer samtidigt, en rad var.";
+"Codex and Claude logos" = "Logotyper för Codex och Claude";
+"Alternating Codex and Claude logos" = "Växla mellan logotyperna för Codex och Claude";
+"merged_logo_meters_subtitle" = "Stapeln under varje logotyp visar kvoten med lägst återstående andel. Vid växling byts logotypen var femte sekund.";
 "merged_icon_style_switcher" = "Växlare";
 "merged_icon_style_stacked" = "Staplad";
 "merge_icon_stacked_top_provider_title" = "Övre raden";
@@ -503,6 +507,7 @@
 "workday_tick_appearance_high_contrast" = "Hög kontrast";
 "show_provider_changelog_links_title" = "Visa länkar till leverantörers ändringsloggar";
 "highlight_menu_cards_on_hover_title" = "Markera menykort vid hovring";
+"show_codex_claude_usage_charts" = "Visa användningsdiagram för Codex och Claude";
 "show_credits_extra_usage_title" = "Visa krediter och extra användning";
 "show_credits_extra_usage_subtitle" = "Visa krediter och extra användning för leverantörer som stöds.";
 "multi_account_layout_title" = "Layout för flera konton";
@@ -1615,6 +1620,7 @@
 "Metric" = "Mått";
 "Monitoring adds AWS charges" = "Övervakning lägger till AWS-avgifter";
 "Monthly credit limit" = "Månatlig användning Krediter gräns";
+"Monthly cap" = "Månadsgräns";
 "Most usable account" = "Mest användbara kontot";
 "My AI subscriptions · all time" = "Mina AI-prenumerationer · hela historiken";
 "My AI subscriptions · last %d days" = "Mina AI prenumerationer · de senaste %d dagarna";

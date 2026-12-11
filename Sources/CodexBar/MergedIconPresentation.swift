@@ -16,8 +16,16 @@ struct MergedIconPresentation: Equatable {
     let canStack: Bool
     let stackedProviders: Pair?
 
+    let logoMeterStyle: MergedIconDisplayStyle?
+
+    let supportsLogoMeters: Bool
+
+    var pairedProviders: Pair? {
+        self.logoMeterStyle == nil ? self.stackedProviders : Pair(top: .codex, bottom: .claude)
+    }
+
     var effectiveStyle: MergedIconDisplayStyle {
-        self.stackedProviders == nil ? .switcher : .stacked
+        self.logoMeterStyle ?? (self.stackedProviders == nil ? .switcher : .stacked)
     }
 
     init(
@@ -37,6 +45,10 @@ struct MergedIconPresentation: Equatable {
         self.bottomSelection = bottom
         self.canStack = mergeIcons && iconStyle == .iconAndPercent && providers.count >= 2
 
+        self.supportsLogoMeters = providers.contains(.codex) && providers.contains(.claude)
+        self.logoMeterStyle = self.canStack && self.supportsLogoMeters && requestedStyle.usesLogoMeters
+            ? requestedStyle : nil
+
         // Reserve explicit choices before filling Automatic; stale choices never erase persisted intent.
         if self.canStack, requestedStyle == .stacked,
            let resolvedTop = top ?? providers.first(where: { $0 != bottom }),
@@ -52,7 +64,8 @@ struct MergedIconPresentation: Equatable {
         _ resolution: MenuBarLayoutResolution,
         for provider: UsageProvider) -> MenuBarLayoutResolution
     {
-        guard self.stackedProviders?.providers.contains(provider) == true else { return resolution }
+        guard self.pairedProviders?.providers.contains(provider) == true else { return resolution }
+        if self.logoMeterStyle != nil { return .stored(MenuBarLayout(lines: [[.icon]])) }
         // Rendering, observation, and timers must all see the same first line, including migrated layouts.
         return .stored(MenuBarLayout(lines: Array(resolution.layout.lines.prefix(1))))
     }

@@ -86,6 +86,7 @@ enum PreferredCurrencyOption {
 @MainActor
 struct GeneralPane: View {
     @Bindable var settings: SettingsStore
+    @AppStorage(DockIconPolicyDecision.showDockIconForWindowsKey) private var showDockIconForWindows = false
 
     var body: some View {
         Form {
@@ -133,6 +134,10 @@ struct GeneralPane: View {
                     })
 
                 Toggle(L("start_at_login_title"), isOn: self.$settings.launchAtLogin)
+                Toggle(L("show_dock_icon_for_windows"), isOn: self.$showDockIconForWindows)
+                    .onChange(of: self.showDockIconForWindows) {
+                        DockIconController.shared.windowsMayHaveChanged()
+                    }
             } header: {
                 Text(L("section_system"))
             }

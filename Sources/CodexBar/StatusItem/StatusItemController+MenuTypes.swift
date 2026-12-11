@@ -42,23 +42,25 @@ struct OverviewMenuCardRowView: View {
     @Environment(\.menuItemHighlighted) private var isHighlighted
 
     var body: some View {
+        let layoutModel = self.model.overviewQuotaPresentation()
         VStack(alignment: .leading, spacing: 0) {
             if self.usesFullCard {
-                UsageMenuCardView(model: self.model, width: self.width)
+                UsageMenuCardView(model: self.model, layoutModel: layoutModel, width: self.width, isOverview: true)
             } else {
                 UsageMenuCardHeaderSectionView(
                     model: self.model,
-                    showDivider: Self.showsSectionDividers && self.model.hasUsageContent,
+                    showDivider: Self.showsSectionDividers && layoutModel.hasUsageContent,
                     width: self.width)
-                if self.model.hasUsageContent {
+                if layoutModel.hasUsageContent {
                     UsageMenuCardUsageSectionView(
                         model: self.model,
-                        layoutModel: self.model,
+                        layoutModel: layoutModel,
                         showBottomDivider: false,
                         bottomPadding: 6,
                         width: self.width,
                         showsSectionDividers: Self.showsSectionDividers,
-                        compactMetrics: self.layout == .compact)
+                        compactMetrics: self.layout == .compact,
+                        isOverview: true)
                 }
             }
             if let storageText {
@@ -73,7 +75,7 @@ struct OverviewMenuCardRowView: View {
                     Spacer()
                 }
                 .padding(.horizontal, UsageMenuCardLayout.horizontalPadding)
-                .padding(.top, self.model.hasUsageContent ? 0 : 8)
+                .padding(.top, layoutModel.hasUsageContent ? 0 : 8)
                 .padding(.bottom, 6)
                 .frame(width: self.width, alignment: .leading)
             }

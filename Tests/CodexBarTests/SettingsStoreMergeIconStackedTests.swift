@@ -5,6 +5,22 @@ import Testing
 @MainActor
 struct SettingsStoreMergeIconStackedTests {
     @Test
+    func `logo choice survives restart and a legacy stacked preference replaces it`() throws {
+        let defaults = InMemoryUserDefaults()
+        let settings = testSettingsStore(suiteName: "Logo-persistence", userDefaults: defaults)
+        settings.mergedIconDisplayStyle = .alternatingLogoMeter
+        let restarted = testSettingsStore(suiteName: "Logo-reload", userDefaults: defaults)
+        #expect(restarted.mergedIconDisplayStyle == .alternatingLogoMeter)
+        let exported = try restarted.exportPreferences()
+        var legacy = PreferencesDocument()
+        try legacy.set("mergeIconsStacked", true)
+        try restarted.importPreferences(exported.merging(legacy))
+        #expect(restarted.mergedIconDisplayStyle == .stacked)
+        try restarted.importPreferences(exported)
+        #expect(restarted.mergedIconDisplayStyle == .alternatingLogoMeter)
+    }
+
+    @Test
     func `stacked projection preserves layout inheritance preferences and restart state`() {
         let defaults = InMemoryUserDefaults()
         let settings = testSettingsStore(suiteName: "Stacked-persistence", userDefaults: defaults)

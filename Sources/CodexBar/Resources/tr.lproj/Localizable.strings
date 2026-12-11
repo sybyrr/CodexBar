@@ -348,6 +348,7 @@
 "language_italian" = "Italiano";
 "language_indonesian" = "Endonezce";
 "language_polish" = "Lehçe";
+"show_dock_icon_for_windows" = "Ayarlar ve güncellemeler için Dock simgesini göster";
 "start_at_login_title" = "Girişte başlat";
 "show_cost_summary_subtitle" = "Yerel kullanım günlüklerini okur. Menüde bugünün ve seçilen geçmiş aralığının maliyetini gösterir.";
 "cost_summary_style_inline" = "Yalnızca satır içi";
@@ -494,6 +495,9 @@
 "merge_icons_subtitle" = "Sağlayıcı seçicili tek bir menü çubuğu simgesi kullan.";
 "merged_icon_style_title" = "Birleşik simge stili";
 "merged_icon_style_subtitle" = "Değiştirici sağlayıcılar arasında tek tek geçiş yapar; Yığılmış ise iki sağlayıcıyı aynı anda, her biri kendi satırında gösterir.";
+"Codex and Claude logos" = "Codex ve Claude logoları";
+"Alternating Codex and Claude logos" = "Codex ve Claude logolarını dönüşümlü göster";
+"merged_logo_meters_subtitle" = "Her logonun altındaki çubuk, kalan yüzdesi en düşük kotayı gösterir. Dönüşümlü modda logo 5 saniyede bir değişir.";
 "merged_icon_style_switcher" = "Değiştirici";
 "merged_icon_style_stacked" = "Yığılmış";
 "merge_icon_stacked_top_provider_title" = "Üst satır";
@@ -510,6 +514,7 @@
 "workday_tick_appearance_high_contrast" = "Yüksek kontrast";
 "show_provider_changelog_links_title" = "Sağlayıcı değişiklik günlüğü bağlantılarını göster";
 "highlight_menu_cards_on_hover_title" = "Üzerine gelindiğinde menü kartlarını vurgula";
+"show_codex_claude_usage_charts" = "Codex ve Claude kullanım grafiklerini göster";
 "show_credits_extra_usage_title" = "Krediler + ek kullanımı göster";
 "show_credits_extra_usage_subtitle" = "Desteklenen sağlayıcılar için kredileri ve ek kullanımı göster.";
 "multi_account_layout_title" = "Çoklu hesap düzeni";
@@ -1619,6 +1624,7 @@
 "Metric" = "Metrik";
 "Monitoring adds AWS charges" = "İzleme, AWS ücretlerini ekler";
 "Monthly credit limit" = "Aylık kullanım Krediler sınırı";
+"Monthly cap" = "Aylık sınır";
 "Most usable account" = "En kullanışlı hesap";
 "My AI subscriptions · all time" = "AI aboneliklerim · tüm geçmiş";
 "My AI subscriptions · last %d days" = "AI aboneliklerim · son %d günleri";

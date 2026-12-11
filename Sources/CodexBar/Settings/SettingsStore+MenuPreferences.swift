@@ -30,11 +30,19 @@ enum SwitcherRowsOption: String, CaseIterable {
 enum MergedIconDisplayStyle: String, CaseIterable {
     case switcher
     case stacked
+    case logoMeters
+    case alternatingLogoMeter
+
+    var usesLogoMeters: Bool {
+        self == .logoMeters || self == .alternatingLogoMeter
+    }
 
     var label: String {
         switch self {
         case .switcher: L("merged_icon_style_switcher")
         case .stacked: L("merged_icon_style_stacked")
+        case .logoMeters: L("Codex and Claude logos")
+        case .alternatingLogoMeter: L("Alternating Codex and Claude logos")
         }
     }
 }
@@ -174,8 +182,14 @@ extension SettingsStore {
     }
 
     var mergedIconDisplayStyle: MergedIconDisplayStyle {
-        get { self.mergeIconsStacked ? .stacked : .switcher }
-        set { self.mergeIconsStacked = newValue == .stacked }
+        get {
+            self.mergedLogoMeterStyleRaw.flatMap(MergedIconDisplayStyle.init(rawValue:))
+                ?? (self.mergeIconsStacked ? .stacked : .switcher)
+        }
+        set {
+            self.mergeIconsStacked = newValue == .stacked
+            self.mergedLogoMeterStyleRaw = newValue.usesLogoMeters ? newValue.rawValue : nil
+        }
     }
 
     var mergeIconStackedTopProvider: UsageProvider? {

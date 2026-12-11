@@ -14,9 +14,14 @@ extension StatusItemController {
         return true
     }
 
+    func showsUsageHistorySubmenu(for provider: UsageProvider) -> Bool {
+        // Provider-specific by design: the menu preference applies to the Codex and Claude subscription charts.
+        if provider == .codex || provider == .claude, !self.settings.showCodexAndClaudeUsageCharts { return false }
+        return !self.store.shouldHidePlanUtilizationMenuItem(for: provider)
+    }
+
     func makeUsageHistorySubmenu(provider: UsageProvider, width: CGFloat? = nil) -> NSMenu? {
-        guard self.store.supportsPlanUtilizationHistory(for: provider) else { return nil }
-        guard !self.store.shouldHidePlanUtilizationMenuItem(for: provider) else { return nil }
+        guard self.showsUsageHistorySubmenu(for: provider) else { return nil }
         return self.makeHostedSubviewPlaceholderMenu(
             chartID: Self.usageHistoryChartID, provider: provider, width: width)
     }

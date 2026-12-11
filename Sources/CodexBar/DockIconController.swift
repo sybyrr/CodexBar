@@ -73,6 +73,16 @@ struct DockIconWindowDescriptor: Equatable, Sendable {
 }
 
 enum DockIconPolicyDecision {
+    static let showDockIconForWindowsKey = "showDockIconForWindows"
+
+    static func shouldShowDockIcon(
+        defaults: UserDefaults,
+        presenting: Bool,
+        retaining: Bool) -> Bool
+    {
+        defaults.bool(forKey: self.showDockIconForWindowsKey) && (presenting || retaining)
+    }
+
     static func shouldUseRegularActivationPolicy(windows: [DockIconWindowDescriptor]) -> Bool {
         windows.contains { window in
             window.isRealWindow || (window.isSettingsWindow && window.isMiniaturized)
@@ -189,7 +199,8 @@ final class DockIconController: NSObject {
     func promote(presentationTimeout: Duration) -> DockIconPresentationAttemptID {
         self.presentationTimeoutTask?.cancel()
         let attemptID = self.presentationAttemptTracker.begin()
-        self.ensureRegularPolicy(activate: true)
+        self.updateDockPresence(presenting: true, retaining: false)
+        NSApp.activate(ignoringOtherApps: true)
         self.presentationTimeoutTask = Task { @MainActor [weak self] in
             do {
                 try await Task.sleep(for: presentationTimeout)
@@ -273,39 +284,36 @@ final class DockIconController: NSObject {
             self.presentationTimeoutTask = nil
         case .timedOut:
             self.presentationTimeoutTask = nil
-            self.logger.error("Timed out waiting for a presented window; restoring accessory activation policy")
+            self.logger.error("Timed out waiting for a presented window")
         case .inactive, .awaiting:
             break
         }
 
-        if !presentedWindowIDs.isEmpty {
-            self.ensureRegularPolicy(activate: hasNewPresentedWindow)
-            if hasNewPresentedWindow {
-                for item in describedWindows where newlyPresentedWindowIDs.contains(ObjectIdentifier(item.window)) {
-                    if item.descriptor.isSettingsWindow {
-                        SettingsWindowStageBehavior.present(item.window)
-                    } else {
-                        item.window.makeKeyAndOrderFront(nil)
-                    }
+        self.updateDockPresence(
+            presenting: !presentedWindowIDs.isEmpty || self.presentationAttemptTracker.isAwaiting,
+            retaining: self.isManagingRegularPolicy && DockIconPolicyDecision.shouldUseRegularActivationPolicy(
+                windows: describedWindows.map(\.descriptor)))
+        if hasNewPresentedWindow {
+            NSApp.activate(ignoringOtherApps: true)
+            for item in describedWindows where newlyPresentedWindowIDs.contains(ObjectIdentifier(item.window)) {
+                if item.descriptor.isSettingsWindow {
+                    SettingsWindowStageBehavior.present(item.window)
+                } else {
+                    item.window.makeKeyAndOrderFront(nil)
                 }
             }
         }
-
-        guard self.isManagingRegularPolicy, !self.presentationAttemptTracker.isAwaiting else { return }
-        let windows = describedWindows.map(\.descriptor)
-        guard !DockIconPolicyDecision.shouldUseRegularActivationPolicy(windows: windows) else { return }
-
-        if NSApp.setActivationPolicy(.accessory) {
-            self.isManagingRegularPolicy = false
-        }
     }
 
-    private func ensureRegularPolicy(activate: Bool) {
-        if NSApp.activationPolicy() != .regular, NSApp.setActivationPolicy(.regular) {
-            self.isManagingRegularPolicy = true
-        }
-        if activate {
-            NSApp.activate(ignoringOtherApps: true)
+    private func updateDockPresence(presenting: Bool, retaining: Bool) {
+        if DockIconPolicyDecision
+            .shouldShowDockIcon(defaults: .standard, presenting: presenting, retaining: retaining)
+        {
+            if NSApp.activationPolicy() != .regular, NSApp.setActivationPolicy(.regular) {
+                self.isManagingRegularPolicy = true
+            }
+        } else if self.isManagingRegularPolicy, NSApp.setActivationPolicy(.accessory) {
+            self.isManagingRegularPolicy = false
         }
     }
 

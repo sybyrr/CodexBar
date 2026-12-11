@@ -61,6 +61,20 @@ struct PopupLocalizationTests {
     }
 
     @Test
+    func `Korean quota labels distinguish five hour limits from conversations`() throws {
+        try CodexBarLocalizationOverride.$appLanguage.withValue("ko") {
+            let claude = try Self.makeClaudeMenuCardModel(primaryWindowMinutes: 300)
+            #expect(claude.metrics.first?.title == "5시간 한도")
+            #expect(CodexConsumerProjection.rateTitle(
+                lane: .session, windowMinutes: 300, sessionLabel: "Session", weeklyLabel: "Weekly") == "5시간 한도")
+            #expect(localizedSessionQuotaLabel("Session", windowMinutes: 10080) == L("Weekly"))
+            #expect(localizedSessionQuotaLabel("Session", windowMinutes: nil) == L("Session"))
+            #expect(L("Session %@", "abc123") == "세션 abc123")
+            #expect(L("Resets %@", "오후 5:09") == "오후 5:09에 초기화")
+        }
+    }
+
+    @Test
     func `simplified Chinese derives session quota titles from their duration`() throws {
         try CodexBarLocalizationOverride.$appLanguage.withValue("zh-Hans") {
             for (windowMinutes, expectedTitle) in [(60, "1 小时"), (300, "5 小时"), (720, "12 小时")] {

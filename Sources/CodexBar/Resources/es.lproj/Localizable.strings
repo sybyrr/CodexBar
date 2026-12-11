@@ -365,6 +365,7 @@
 "language_korean" = "Coreano";
 "language_italian" = "Italiano";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "Mostrar el icono del Dock para los ajustes y las actualizaciones";
 "start_at_login_title" = "Abrir al iniciar sesión";
 "show_cost_summary_subtitle" = "Lee los registros de uso locales. Muestra el coste de hoy + la ventana de historial seleccionada en el menú.";
 "cost_summary_style_inline" = "Solo integrado";
@@ -475,6 +476,9 @@
 "merge_icons_subtitle" = "Usar un único icono en la barra de menús con un selector de proveedor.";
 "merged_icon_style_title" = "Estilo de icono combinado";
 "merged_icon_style_subtitle" = "El selector recorre los proveedores uno a uno; Apilado muestra dos proveedores a la vez, uno por fila.";
+"Codex and Claude logos" = "Logotipos de Codex y Claude";
+"Alternating Codex and Claude logos" = "Alternar los logotipos de Codex y Claude";
+"merged_logo_meters_subtitle" = "La barra de cada logotipo muestra la cuota con el menor porcentaje restante. En modo alterno, el logotipo cambia cada 5 segundos.";
 "merged_icon_style_switcher" = "Selector";
 "merged_icon_style_stacked" = "Apilado";
 "merge_icon_stacked_top_provider_title" = "Fila superior";
@@ -491,6 +495,7 @@
 "workday_tick_appearance_high_contrast" = "Contraste alto";
 "show_provider_changelog_links_title" = "Mostrar enlaces al registro de cambios del proveedor";
 "highlight_menu_cards_on_hover_title" = "Resaltar las tarjetas del menú al pasar el cursor";
+"show_codex_claude_usage_charts" = "Mostrar gráficos de uso de Codex y Claude";
 "show_credits_extra_usage_title" = "Mostrar créditos + uso adicional";
 "show_credits_extra_usage_subtitle" = "Muestra créditos y uso adicional para los proveedores compatibles.";
 "multi_account_layout_title" = "Diseño multicuenta";
@@ -1614,6 +1619,7 @@
 "Metric" = "Métrica";
 "Monitoring adds AWS charges" = "El monitoreo agrega cargos AWS";
 "Monthly credit limit" = "Límite de uso mensual Créditos";
+"Monthly cap" = "Límite mensual";
 "Most usable account" = "Cuenta más utilizable";
 "My AI subscriptions · all time" = "Mis suscripciones AI · historial completo";
 "My AI subscriptions · last %d days" = "Mis suscripciones AI · últimos días %d";

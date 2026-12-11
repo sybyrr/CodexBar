@@ -8,6 +8,20 @@ extension StatusItemController {
         self.menuBarCountdownRefreshTask?.cancel()
         self.menuBarCountdownRefreshTask = nil
 
+        if let style = self.mergedIconPresentation.logoMeterStyle {
+            var deadlines = [UsageProvider.codex, .claude]
+                .compactMap { self.logoQuotaMeter(for: $0, now: now).resetsAt }
+            if style == .alternatingLogoMeter { deadlines.append(LogoQuotaMeter.nextRotation(after: now)) }
+            if let next = deadlines.min() {
+                self.scheduleMenuBarWake(after: next.timeIntervalSince(now) + Self.menuBarCountdownRefreshEpsilon) {
+                    // Rotation and quota expiry only redraw the status item.
+                    $0.applyIcon(phase: nil)
+                    $0.scheduleMenuBarCountdownRefreshIfNeeded()
+                }
+            }
+            return
+        }
+
         var delays: [TimeInterval] = []
         let providers = self.menuBarRefreshProviders()
         let displayMode = self.settings.menuBarDisplayMode
@@ -73,7 +87,13 @@ extension StatusItemController {
             }
         }
         guard let delay = delays.min() else { return }
+        self.scheduleMenuBarWake(after: delay) { $0.updateIcons() }
+    }
 
+    private func scheduleMenuBarWake(
+        after delay: TimeInterval,
+        action: @escaping @MainActor (StatusItemController) -> Void)
+    {
         self.menuBarCountdownRefreshTask = Task { @MainActor [weak self] in
             do {
                 try await Task.sleep(for: .seconds(delay))
@@ -82,7 +102,7 @@ extension StatusItemController {
             }
             guard let self, !Task.isCancelled else { return }
             self.menuBarCountdownRefreshTask = nil
-            self.updateIcons()
+            action(self)
         }
     }
 
@@ -155,7 +175,7 @@ extension StatusItemController {
     }
 
     private func menuBarRefreshProviders() -> [ProviderInstanceID] {
-        if let stackedProviders = self.stackedMergeIconProvidersIfActive() {
+        if let stackedProviders = self.pairedMergeIconProvidersIfActive() {
             return [stackedProviders.top.instanceID, stackedProviders.bottom.instanceID]
         }
         if self.shouldMergeIcons {
@@ -169,7 +189,7 @@ extension StatusItemController {
         if providers.contains(.codex) {
             return true
         }
-        guard self.stackedMergeIconProvidersIfActive() == nil,
+        guard self.pairedMergeIconProvidersIfActive() == nil,
               self.shouldMergeIcons, self.settings.unifiedIconSource == .highestUsage
         else {
             return false

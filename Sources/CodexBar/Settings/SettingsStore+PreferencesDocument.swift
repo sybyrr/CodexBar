@@ -10,6 +10,9 @@ extension SettingsStore {
         try document.set("upcomingResetNotificationsEnabled", self.upcomingResetNotificationsEnabled)
         try document.set("mergeIcons", self.mergeIcons)
         try document.set("mergeIconsStacked", self.mergeIconsStacked)
+        if self.mergedIconDisplayStyle.usesLogoMeters {
+            try document.set("mergedLogoMeterStyle", self.mergedIconDisplayStyle.rawValue)
+        }
         try document.set("switcherShowsIcons", self.switcherShowsIcons)
         try document.set("menuBarColorByProvider", self.menuBarColorByProvider)
         try document.set("mergedOverviewLayout", self.mergedOverviewLayout.rawValue)
@@ -41,7 +44,13 @@ extension SettingsStore {
             self.upcomingResetNotificationsEnabled = value
         }
         if let value: Bool = try document.value("mergeIcons") { self.mergeIcons = value }
-        if let value: Bool = try document.value("mergeIconsStacked") { self.mergeIconsStacked = value }
+        if let value: String = try document.value("mergedLogoMeterStyle"),
+           let style = MergedIconDisplayStyle(rawValue: value)
+        {
+            self.mergedIconDisplayStyle = style
+        } else if let stacked: Bool = try document.value("mergeIconsStacked") {
+            self.mergedIconDisplayStyle = stacked ? .stacked : .switcher
+        }
         if let value: Bool = try document.value("switcherShowsIcons") { self.switcherShowsIcons = value }
         if let value: Bool = try document.value("menuBarColorByProvider") { self.menuBarColorByProvider = value }
         if let value: String = try document.value("mergedOverviewLayout"),

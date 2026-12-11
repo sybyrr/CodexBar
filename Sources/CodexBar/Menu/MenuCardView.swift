@@ -37,6 +37,7 @@ struct UsageMenuCardView: View {
             let percentStyle: PercentStyle
             var statusText: String?
             var resetText: String?
+            let quotaResetsAt: Date?
             var detailText: String?
             var dailyTargetText: String?
             var detailLeftText: String?
@@ -61,6 +62,7 @@ struct UsageMenuCardView: View {
                 percentStyle: PercentStyle,
                 statusText: String? = nil,
                 resetText: String?,
+                quotaResetsAt: Date? = nil,
                 detailText: String?,
                 detailLeftText: String?,
                 detailRightText: String?,
@@ -81,6 +83,7 @@ struct UsageMenuCardView: View {
                 self.percentStyle = percentStyle
                 self.statusText = statusText
                 self.resetText = resetText
+                self.quotaResetsAt = quotaResetsAt
                 self.detailText = detailText
                 self.detailLeftText = detailLeftText
                 self.detailRightText = detailRightText
@@ -193,6 +196,7 @@ struct UsageMenuCardView: View {
         let openAIAPIUsage: OpenAIAPIUsageSnapshot?
         let inlineUsageDashboard: InlineUsageDashboardModel?
         var creditsText: String?
+        var creditsSection: ProviderCostSection?
         var creditsRemaining: Double?
         var creditsShowProgress = true
         var creditsProgressPercent: Double?, creditsScaleText: String?
@@ -212,6 +216,7 @@ struct UsageMenuCardView: View {
     var layoutModel: Model?
     let width: CGFloat
     var planAction: (() -> Void)?
+    var isOverview = false
     @Environment(\.menuItemHighlighted) private var isHighlighted
     @Environment(\.menuCardRefreshMonitor) private var refreshMonitor
 
@@ -223,7 +228,7 @@ struct UsageMenuCardView: View {
     }
 
     var body: some View {
-        let liveModel = self.liveModel
+        let liveModel = self.isOverview ? self.liveModel.overviewQuotaPresentation() : self.liveModel
         VStack(alignment: .leading, spacing: 0) {
             UsageMenuCardHeaderView(
                 model: self.layoutModel ?? self.model,
@@ -275,20 +280,14 @@ struct UsageMenuCardView: View {
                         UsageMenuCardUsageContentView(
                             model: liveModel,
                             layoutModel: self.layoutModel ?? self.model,
-                            showBottomDivider: false)
+                            showBottomDivider: false,
+                            showsOverviewReset: self.isOverview && liveModel.showsQuotaResetTimesInOverview)
                     }
                     if hasUsage, !liveModel.creditsOnlyInlineUsageDashboard, hasCredits || hasCost {
                         Divider()
                     }
                     if let credits = liveModel.creditsText {
-                        CreditsBarContent(
-                            creditsText: credits,
-                            showsProgress: liveModel.creditsShowProgress,
-                            progressPercent: liveModel.creditsProgressPercent,
-                            scaleText: liveModel.creditsScaleText,
-                            hintText: liveModel.creditsHintText,
-                            hintCopyText: liveModel.creditsHintCopyText,
-                            progressColor: liveModel.progressColor)
+                        CreditsBarContent(model: liveModel, creditsText: credits)
                     }
                     if liveModel.creditsOnlyInlineUsageDashboard, let dashboard = liveModel.inlineUsageDashboard {
                         InlineUsageDashboardContent(model: dashboard)
@@ -623,6 +622,7 @@ private struct UsageMenuCardUsageContentView: View {
     let showBottomDivider: Bool
     var showsSectionDividers = true
     var compactMetrics = false
+    var showsOverviewReset = false
     @Environment(\.menuItemHighlighted) private var isHighlighted
 
     /// Doubao ships Coding Plan and Agent Plan subscriptions, each with personal
@@ -654,7 +654,8 @@ private struct UsageMenuCardUsageContentView: View {
                 title: UsageMenuCardView.popupMetricTitle(provider: self.model.provider, metric: metric),
                 progressColor: self.model.progressColor,
                 isRetainedMeasurement: self.model.showsRetainedMeasurement,
-                compact: self.compactMetrics)
+                compact: self.compactMetrics,
+                showsOverviewReset: self.showsOverviewReset)
         }
     }
 
@@ -746,16 +747,18 @@ struct UsageMenuCardUsageSectionView: View {
     let width: CGFloat
     var showsSectionDividers = true
     var compactMetrics = false
+    var isOverview = false
     @Environment(\.menuCardRefreshMonitor) private var refreshMonitor
 
     var body: some View {
-        let liveModel = self.liveModel
+        let liveModel = self.isOverview ? self.liveModel.overviewQuotaPresentation() : self.liveModel
         UsageMenuCardUsageContentView(
             model: liveModel,
             layoutModel: self.layoutModel,
             showBottomDivider: self.showBottomDivider,
             showsSectionDividers: self.showsSectionDividers,
-            compactMetrics: self.compactMetrics)
+            compactMetrics: self.compactMetrics,
+            showsOverviewReset: self.isOverview && liveModel.showsQuotaResetTimesInOverview)
             .padding(.horizontal, UsageMenuCardLayout.horizontalPadding)
             .padding(.top, UsageMenuCardLayout.usageSectionTopPadding)
             .padding(.bottom, self.bottomPadding)
@@ -780,14 +783,7 @@ struct UsageMenuCardCreditsSectionView: View {
         let liveModel = self.liveModel
         if let credits = liveModel.creditsText {
             VStack(alignment: .leading, spacing: 6) {
-                CreditsBarContent(
-                    creditsText: credits,
-                    showsProgress: liveModel.creditsShowProgress,
-                    progressPercent: liveModel.creditsProgressPercent,
-                    scaleText: liveModel.creditsScaleText,
-                    hintText: liveModel.creditsHintText,
-                    hintCopyText: liveModel.creditsHintCopyText,
-                    progressColor: liveModel.progressColor)
+                CreditsBarContent(model: liveModel, creditsText: credits)
                 if self.showBottomDivider {
                     Divider()
                 }
@@ -806,47 +802,47 @@ struct UsageMenuCardCreditsSectionView: View {
 }
 
 private struct CreditsBarContent: View {
+    let model: UsageMenuCardView.Model
     let creditsText: String
-    let showsProgress: Bool
-    var progressPercent: Double?, scaleText: String?
-    let hintText: String?
-    let hintCopyText: String?
-    let progressColor: Color
     @Environment(\.menuItemHighlighted) private var isHighlighted
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(L("Credits"))
-                .font(.body)
-                .fontWeight(.medium)
-            if self.showsProgress, let progressPercent {
-                UsageProgressBar(
-                    percent: min(100, max(0, progressPercent)),
-                    tint: self.progressColor,
-                    accessibilityLabel: L("Credits remaining"))
-                HStack(alignment: .firstTextBaseline) {
+            if let section = self.model.creditsSection {
+                ProviderCostContent(section: section, progressColor: self.model.progressColor)
+            } else {
+                Text(L("Credits"))
+                    .font(.body)
+                    .fontWeight(.medium)
+                if self.model.creditsShowProgress, let progressPercent = self.model.creditsProgressPercent {
+                    UsageProgressBar(
+                        percent: min(100, max(0, progressPercent)),
+                        tint: self.model.progressColor,
+                        accessibilityLabel: L("Credits remaining"))
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(self.creditsText).monospacedDigit()
+                            .font(.caption)
+                            .lineLimit(1)
+                        Spacer()
+                        if let scaleText = self.model.creditsScaleText {
+                            Text(scaleText).monospacedDigit()
+                                .font(.caption)
+                                .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
+                        }
+                    }
+                } else {
                     Text(self.creditsText).monospacedDigit()
                         .font(.caption)
-                        .lineLimit(1)
-                    Spacer()
-                    if let scaleText {
-                        Text(scaleText).monospacedDigit()
-                            .font(.caption)
-                            .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
-                    }
                 }
-            } else {
-                Text(self.creditsText).monospacedDigit()
-                    .font(.caption)
             }
-            if let hintText, !hintText.isEmpty {
+            if let hintText = self.model.creditsHintText, !hintText.isEmpty {
                 Text(hintText)
                     .font(.footnote)
                     .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
                     .lineLimit(4)
                     .fixedSize(horizontal: false, vertical: true)
                     .overlay {
-                        ClickToCopyOverlay(copyText: self.hintCopyText ?? hintText)
+                        ClickToCopyOverlay(copyText: self.model.creditsHintCopyText ?? hintText)
                     }
             }
         }
@@ -918,9 +914,6 @@ extension UsageMenuCardView.Model {
                 preferredCurrencyCode: input.preferredCurrencyCode)
         }
         let creditsText = PersonalInfoRedactor.redactEmails(in: rawCreditsText, isEnabled: input.hidePersonalInfo)
-        let creditsProgressPercent = Self.creditsProgressPercent(credits: input.credits)
-        let creditsScaleText = Self.creditsScaleText(credits: input.credits)
-        let codexCreditLimitDetail = Self.codexCreditLimitDetail(credits: input.credits, now: input.now)
         let isClaudeAdminAPI = input.snapshot?.loginMethod(for: input.provider) == "Admin API"
         let extraUsageCost = Self.resolvedProviderCost(input: input)
         let extraUsageSnapshot = extraUsageCost.map { cost in
@@ -949,12 +942,23 @@ extension UsageMenuCardView.Model {
                 style: providerCostStyle,
                 percentStyle: input.usageBarsShowUsed ? .used : .left,
                 isClaudeAdminAPI: isClaudeAdminAPI,
-                preferredCurrencyCode: input.preferredCurrencyCode)
+                preferredCurrencyCode: input.preferredCurrencyCode,
+                codexCredits: input.credits)
         }
         if paceVisible, providerCost?.percentUsed != nil {
             providerCost?.dailyTargetText = Self.monthlyCostTarget(
                 cost: extraUsageCost, input: input, calendar: calendar)
         }
+        // Provider-specific by design: the Codex credits row owns its purchase and history actions.
+        let usesSubscriptionCredits = input.provider == .codex
+        let creditsSection: ProviderCostSection?
+        if providerCostStyle == .creditsUsage, creditsText != nil {
+            creditsSection = providerCost
+            providerCost = nil
+        } else {
+            creditsSection = nil
+        }
+        let creditDetail = Self.codexCreditLimitDetail(credits: input.credits, now: input.now)
         let tokenUsageSnapshot = Self.tokenUsageSnapshot(input: input)
         let tokenUsage = Self.tokenUsageSection(
             provider: input.provider,
@@ -1005,12 +1009,13 @@ extension UsageMenuCardView.Model {
             openAIAPIUsage: openAIAPIUsage,
             inlineUsageDashboard: inlineUsageDashboard,
             creditsText: creditsText,
+            creditsSection: creditsSection,
             creditsRemaining: input.credits?.displayRemaining,
-            creditsShowProgress: input.credits?.hasWorkspaceBalance != true,
-            creditsProgressPercent: creditsProgressPercent,
-            creditsScaleText: creditsScaleText,
-            creditsHintText: codexCreditLimitDetail ?? redacted.creditsHintText,
-            creditsHintCopyText: codexCreditLimitDetail ?? redacted.creditsHintCopyText,
+            creditsShowProgress: !usesSubscriptionCredits && input.credits?.hasWorkspaceBalance != true,
+            creditsProgressPercent: usesSubscriptionCredits ? nil : Self.creditsProgressPercent(credits: input.credits),
+            creditsScaleText: usesSubscriptionCredits ? nil : Self.creditsScaleText(credits: input.credits),
+            creditsHintText: creditDetail ?? redacted.creditsHintText,
+            creditsHintCopyText: creditDetail ?? redacted.creditsHintCopyText,
             limitResetCredits: Self.limitResetCredits(input: input),
             cloudCredits: Self.cloudCreditsSection(input: input),
             providerCost: providerCost,
@@ -1279,6 +1284,7 @@ extension UsageMenuCardView.Model {
                 percent: Self.clamped(input.usageBarsShowUsed ? opus.usedPercent : opus.remainingPercent),
                 percentStyle: percentStyle,
                 resetText: opusResetText,
+                quotaResetsAt: opus.resetsAt,
                 detailText: tertiaryDetailText,
                 detailLeftText: tertiaryPaceDetail?.leftLabel,
                 detailRightText: tertiaryPaceDetail?.rightLabel,
@@ -1311,7 +1317,8 @@ extension UsageMenuCardView.Model {
            let remaining = codexProjection.remainingPercent(for: .codeReview)
         {
             let percent = input.usageBarsShowUsed ? (100 - remaining) : remaining
-            let resetText = codexProjection.limitWindow(for: .codeReview).flatMap {
+            let window = codexProjection.limitWindow(for: .codeReview)
+            let resetText = window.flatMap {
                 Self.resetText(for: $0, style: input.resetTimeDisplayStyle, now: input.now)
             }
             metrics.append(Metric(
@@ -1320,6 +1327,7 @@ extension UsageMenuCardView.Model {
                 percent: Self.clamped(percent),
                 percentStyle: percentStyle,
                 resetText: resetText,
+                quotaResetsAt: window?.resetsAt,
                 detailText: nil,
                 detailLeftText: nil,
                 detailRightText: nil,
@@ -1373,6 +1381,7 @@ extension UsageMenuCardView.Model {
             percentStyle: percentStyle,
             statusText: presentation.statusText,
             resetText: presentation.resetText,
+            quotaResetsAt: bindingProjection.map(\.resetsAt) ?? primary.resetsAt,
             detailText: presentation.detailText,
             detailLeftText: presentation.detailLeft,
             detailRightText: presentation.detailRight,
@@ -1496,6 +1505,7 @@ extension UsageMenuCardView.Model {
             percentStyle: percentStyle,
             statusText: nil,
             resetText: weeklyResetText,
+            quotaResetsAt: weekly.resetsAt,
             detailText: weeklyDetailText,
             detailLeftText: paceDetail?.leftLabel,
             detailRightText: paceDetail?.rightLabel,

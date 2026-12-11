@@ -14,7 +14,7 @@ extension StatusItemController {
         // Stacked rows always render through the layout-token path (`applyStoredStackedMenuBarLayoutIfNeeded`
         // requires `menuBarShowsBrandIconWithPercent`), which has no phase-driven blink/wiggle/tilt/morph
         // rendering — scheduling the 30 FPS driver here would only burn CPU for frames that never change.
-        if self.stackedMergeIconProvidersIfActive() != nil {
+        if self.pairedMergeIconProvidersIfActive() != nil {
             return false
         }
         if self.shouldMergeIcons {
@@ -56,7 +56,7 @@ extension StatusItemController {
     }
 
     private func blinkingProviders() -> [UsageProvider] {
-        guard self.stackedMergeIconProvidersIfActive() == nil else { return [] }
+        guard self.pairedMergeIconProvidersIfActive() == nil else { return [] }
         let merged = self.shouldMergeIcons
         let providers = merged
             ? [self.primaryProviderForUnifiedIcon()].compactMap(\.firstPartyProvider)
@@ -251,13 +251,20 @@ extension StatusItemController {
         {
             return true
         }
+        if let style = self.mergedIconPresentation.logoMeterStyle {
+            return self.applyLogoQuotaMeters(style: style, button: button)
+        }
+        if let previous = button.toolTip {
+            if button.accessibilityTitle() == previous { button.setAccessibilityTitle(nil) }
+            button.toolTip = nil
+        }
         defer {
-            let providers = self.stackedMergeIconProvidersIfActive().map { [$0.top, $0.bottom] }
+            let providers = self.pairedMergeIconProvidersIfActive().map { [$0.top, $0.bottom] }
                 ?? self.primaryProviderForUnifiedIcon().firstPartyProvider.map { [$0] } ?? []
             self.updateMenuBarSourceDescription(for: button, providers: providers)
         }
 
-        if let rows = self.stackedMergeIconProvidersIfActive(),
+        if let rows = self.pairedMergeIconProvidersIfActive(),
            let result = self.applyStoredStackedMenuBarLayoutIfNeeded(top: rows.top, bottom: rows.bottom)
         {
             return result
@@ -1205,7 +1212,7 @@ extension StatusItemController {
             source: self.settings.unifiedIconSource,
             focusedProvider: self.frontmostProviderMonitor?.currentProvider,
             isMergedMenuOpen: self.isMergedMenuOpen,
-            isStacked: self.stackedMergeIconProvidersIfActive() != nil)
+            isStacked: self.pairedMergeIconProvidersIfActive() != nil)
             .resolve(
                 fallback: fallback,
                 mergeIcons: self.shouldMergeIcons,

@@ -82,19 +82,54 @@ extension StatusItemController {
         return wasCached
     }
 
-    private var mergedIconPresentation: MergedIconPresentation {
+    var mergedIconPresentation: MergedIconPresentation {
         self.settings.mergedIconPresentation(
             activeProviders: self.store.enabledFirstPartyProvidersForDisplay(),
             mergeIcons: self.shouldMergeIcons)
     }
 
-    func stackedMergeIconProvidersIfActive() -> MergedIconPresentation.Pair? {
-        self.mergedIconPresentation.stackedProviders
+    func pairedMergeIconProvidersIfActive() -> MergedIconPresentation.Pair? {
+        self.mergedIconPresentation.pairedProviders
     }
 
     func renderedMenuBarLayoutResolution(for provider: UsageProvider) -> MenuBarLayoutResolution {
         self.mergedIconPresentation.renderedResolution(
             self.settings.menuBarLayoutResolution(for: provider), for: provider)
+    }
+
+    func logoQuotaMeter(for provider: UsageProvider, now: Date) -> LogoQuotaMeter {
+        LogoQuotaMeter(
+            provider: provider,
+            snapshot: self.menuBarUsageSource(for: provider).snapshot,
+            stale: self.menuBarIsStale(for: provider),
+            now: now)
+    }
+
+    func applyLogoQuotaMeters(style: MergedIconDisplayStyle, button: NSStatusBarButton) -> Bool {
+        let now = Date()
+        let providers = LogoQuotaMeter.visibleProviders(alternating: style == .alternatingLogoMeter, now: now)
+        let meters = providers.map { self.logoQuotaMeter(for: $0, now: now) }
+        let label = meters.map { meter in
+            let name = self.store.metadata(for: meter.provider).displayName
+            guard let remaining = meter.remaining else { return "\(name) · \(L("Unavailable"))" }
+            let percent = L("%@ remaining", UsageFormatter.percentString(remaining))
+            return [name, meter.title.map { L($0) }, percent].compactMap(\.self).joined(separator: " · ")
+        }.joined(separator: "\n")
+        self.updateMenuBarSourceDescription(for: button, providers: providers)
+        let signature = "logos|\(meters.hashValue)|\(label)|\(self.settings.menuBarLayoutGap)"
+        if self.lastAppliedMergedIconRenderSignature == signature, button.image != nil { return true }
+        let image = LogoQuotaMeter.image(for: meters, icon: self.brandIcon)
+        let rendered = MenuBarLayoutRenderedTitle(
+            attributedTitle: NSAttributedString(string: ""),
+            accessibilityLabel: label,
+            leadingIcon: image)
+        self.statusItem.length = Self.applyMenuBarLayoutContent(
+            rendered,
+            for: button,
+            gap: self.settings.menuBarLayoutGap)
+        button.toolTip = label
+        self.lastAppliedMergedIconRenderSignature = signature
+        return false
     }
 
     /// Uses the existing merged status item so its identity, menu, and placement stay stable.

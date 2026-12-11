@@ -411,6 +411,9 @@ struct StatusMenuHostedSubmenuRefreshTests {
             preferencesSelection: PreferencesSelection(),
             statusBar: .system)
         defer { controller.releaseStatusItemsForTesting() }
+        #expect(controller.makeUsageHistorySubmenu(provider: .claude) == nil)
+        #expect(controller.makeUsageHistorySubmenu(provider: .codex) == nil)
+        settings.showCodexAndClaudeUsageCharts = true
         let submenu = try #require(controller.makeUsageHistorySubmenu(
             provider: .claude,
             width: StatusItemController.menuCardBaseWidth))
@@ -433,6 +436,7 @@ struct StatusMenuHostedSubmenuRefreshTests {
     @Test
     func `plan usage submenu follows the presented claude swap account`() async throws {
         let settings = Self.makeSettings()
+        settings.showCodexAndClaudeUsageCharts = true
         settings.statusChecksEnabled = false
         settings.refreshFrequency = .manual
         settings.multiAccountMenuLayout = .segmented
@@ -501,6 +505,7 @@ struct StatusMenuHostedSubmenuRefreshTests {
     @Test
     func `plan usage submenu keeps the ambient source when a fleet card owns the claude menu`() async throws {
         let settings = Self.makeSettings()
+        settings.showCodexAndClaudeUsageCharts = true
         settings.statusChecksEnabled = false
         settings.refreshFrequency = .manual
         settings.multiAccountMenuLayout = .segmented

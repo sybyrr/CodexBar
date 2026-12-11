@@ -157,6 +157,7 @@ struct MenuCardCodexAmbientCostTests {
     @Test
     func `claude swap costs stay shared after complete menu population`() throws {
         let fixture = Self.makeFixture(seedAmbientCost: false)
+        fixture.settings.showCodexAndClaudeUsageCharts = true
         enableTestProviders([.claude], settings: fixture.settings)
         fixture.settings.mergeIcons = false
         fixture.settings.selectedMenuProvider = .claude

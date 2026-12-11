@@ -624,7 +624,7 @@ extension StatusItemController {
                 id: identifier,
                 width: menuWidth,
                 heightCacheScope: provider.rawValue,
-                heightCacheFingerprint: model.heightFingerprint(
+                heightCacheFingerprint: model.overviewQuotaPresentation().heightFingerprint(
                     section: "overview",
                     additional: [
                         UsageMenuCardView.Model.heightFingerprintField("storage", storageText),

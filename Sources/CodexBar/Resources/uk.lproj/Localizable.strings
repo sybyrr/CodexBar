@@ -364,6 +364,7 @@
 "language_turkish" = "Türkçe";
 "language_indonesian" = "Bahasa Indonesia";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "Показувати іконку в Dock для вікон параметрів та оновлень";
 "start_at_login_title" = "Запускати під час входу";
 "show_cost_summary_subtitle" = "Читає локальні журнали використання. Показує сьогодні + вибране вікно історії в меню.";
 "cost_summary_style_inline" = "Лише вбудовано";
@@ -488,6 +489,9 @@
 "merge_icons_subtitle" = "Використовувати один значок у рядку меню з перемикачем постачальників.";
 "merged_icon_style_title" = "Стиль об'єднаного значка";
 "merged_icon_style_subtitle" = "Перемикач по черзі показує провайдерів; Стос показує двох провайдерів одночасно, кожного у своєму рядку.";
+"Codex and Claude logos" = "Логотипи Codex і Claude";
+"Alternating Codex and Claude logos" = "Чергувати логотипи Codex і Claude";
+"merged_logo_meters_subtitle" = "Смужка під кожним логотипом показує ліміт із найменшим залишком у відсотках. У режимі чергування логотип змінюється кожні 5 секунд.";
 "merged_icon_style_switcher" = "Перемикач";
 "merged_icon_style_stacked" = "Стос";
 "merge_icon_stacked_top_provider_title" = "Верхній рядок";
@@ -504,6 +508,7 @@
 "workday_tick_appearance_high_contrast" = "Високий контраст";
 "show_provider_changelog_links_title" = "Показувати посилання на історію змін постачальника";
 "highlight_menu_cards_on_hover_title" = "Підсвічувати картки меню при наведенні";
+"show_codex_claude_usage_charts" = "Показувати графіки використання Codex і Claude";
 "show_credits_extra_usage_title" = "Показувати додаткові відомості про кредити, витрати та оплату";
 "show_credits_extra_usage_subtitle" = "Налаштування діє для всіх постачальників. Окремі параметри видимості залишаються чинними. Відображення кредитів для скидання лімітів та дат тарифних планів Codex і Claude налаштовується окремо.";
 "multi_account_layout_title" = "Макет кількох облікових записів";
@@ -1616,6 +1621,7 @@
 "Metric" = "Показник";
 "Monitoring adds AWS charges" = "Моніторинг спричиняє додаткові витрати на AWS";
 "Monthly credit limit" = "Місячний ліміт кредитів";
+"Monthly cap" = "Місячний ліміт";
 "Most usable account" = "Обліковий запис із найбільшим доступним лімітом";
 "My AI subscriptions · all time" = "Мої підписки на AI · вся історія";
 "My AI subscriptions · last %d days" = "Мої підписки на ШІ · останні %d дн.";

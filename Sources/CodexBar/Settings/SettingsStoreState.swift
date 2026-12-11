@@ -36,6 +36,7 @@ struct SettingsDefaultsState {
     var resetTimesShowAbsolute: Bool
     var providerChangelogLinksEnabled: Bool
     var highlightMenuCardsOnHover: Bool
+    var showCodexAndClaudeUsageCharts: Bool
     var menuBarShowsBrandIconWithPercent: Bool
     var menuBarHidesCritters: Bool
     var menuBarColorPace: Bool
@@ -94,6 +95,7 @@ struct SettingsDefaultsState {
     var mergedOverviewLayoutRaw: String
     var mergedOverviewAllAccounts: Bool
     var switcherShowsIcons: Bool
+    var mergedLogoMeterStyleRaw: String?
     var mergeIconsStacked: Bool
     var mergeIconStackedTopProviderRaw: String?
     var mergeIconStackedBottomProviderRaw: String?

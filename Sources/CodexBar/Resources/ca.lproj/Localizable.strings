@@ -350,6 +350,7 @@
 "language_korean" = "Coreà";
 "language_italian" = "Italiano";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "Mostra la icona al Dock per a la configuració i les actualitzacions";
 "start_at_login_title" = "Obrir en iniciar la sessió";
 "show_cost_summary_subtitle" = "Llegeix els registres d'ús locals. Mostra el cost d'avui + la finestra d'historial seleccionada al menú.";
 "cost_summary_style_inline" = "Només integrat";
@@ -471,6 +472,9 @@
 "merge_icons_subtitle" = "Feu servir una sola icona a la barra de menús amb un selector de proveïdor.";
 "merged_icon_style_title" = "Estil d'icona combinada";
 "merged_icon_style_subtitle" = "El commutador recorre els proveïdors d'un en un; Apilat mostra dos proveïdors alhora, una fila cadascun.";
+"Codex and Claude logos" = "Logotips de Codex i Claude";
+"Alternating Codex and Claude logos" = "Alterna els logotips de Codex i Claude";
+"merged_logo_meters_subtitle" = "La barra de cada logotip mostra la quota amb el percentatge restant més baix. En mode altern, el logotip canvia cada 5 segons.";
 "merged_icon_style_switcher" = "Commutador";
 "merged_icon_style_stacked" = "Apilat";
 "merge_icon_stacked_top_provider_title" = "Fila superior";
@@ -487,6 +491,7 @@
 "workday_tick_appearance_high_contrast" = "Alt contrast";
 "show_provider_changelog_links_title" = "Mostreu els enllaços al registre de canvis del proveïdor";
 "highlight_menu_cards_on_hover_title" = "Ressalta les targetes del menú en passar-hi el cursor";
+"show_codex_claude_usage_charts" = "Mostra els gràfics d’ús de Codex i Claude";
 "show_credits_extra_usage_title" = "Mostreu crèdits + ús addicional";
 "show_credits_extra_usage_subtitle" = "Mostra els crèdits i l'ús addicional dels proveïdors compatibles.";
 "multi_account_layout_title" = "Disposició multicompte";
@@ -1620,6 +1625,7 @@
 "Metric" = "Mètrica";
 "Monitoring adds AWS charges" = "La supervisió afegeix càrrecs AWS";
 "Monthly credit limit" = "Límit d'ús mensual Crèdits";
+"Monthly cap" = "Límit mensual";
 "Most usable account" = "El compte més utilitzable";
 "My AI subscriptions · all time" = "Les meves subscripcions AI · historial complet";
 "My AI subscriptions · last %d days" = "Les meves subscripcions AI · els darrers dies %d";

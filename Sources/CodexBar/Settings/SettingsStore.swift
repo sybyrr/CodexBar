@@ -626,6 +626,7 @@ extension SettingsStore {
                 "highlightMenuCardsOnHover",
                 fallback: true,
                 from: userDefaults),
+            showCodexAndClaudeUsageCharts: userDefaults.bool(forKey: "showCodexAndClaudeUsageCharts"),
             menuBarShowsBrandIconWithPercent: userDefaults.object(
                 forKey: "menuBarShowsBrandIconWithPercent") as? Bool ?? false,
             menuBarHidesCritters: userDefaults.object(forKey: "menuBarHidesCritters") as? Bool ?? false,
@@ -715,6 +716,7 @@ extension SettingsStore {
                 ?? MergedOverviewLayout.detailed.rawValue,
             mergedOverviewAllAccounts: userDefaults.bool(forKey: "mergedOverviewAllAccounts"),
             switcherShowsIcons: userDefaults.object(forKey: "switcherShowsIcons") as? Bool ?? true,
+            mergedLogoMeterStyleRaw: userDefaults.string(forKey: "mergedLogoMeterStyle"),
             mergeIconsStacked: userDefaults.object(forKey: "mergeIconsStacked") as? Bool ?? false,
             mergeIconStackedTopProviderRaw: userDefaults.string(forKey: "mergeIconStackedTopProvider"),
             mergeIconStackedBottomProviderRaw: userDefaults.string(forKey: "mergeIconStackedBottomProvider"),

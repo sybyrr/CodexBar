@@ -93,6 +93,18 @@ struct SettingsPersistenceContractTests {
     }
 
     @Test
+    func `Codex and Claude usage charts default off and persist both choices`() {
+        let defaults = InMemoryUserDefaults()
+        let settings = testSettingsStore(suiteName: #function, userDefaults: defaults)
+        #expect(!settings.showCodexAndClaudeUsageCharts)
+        settings.showCodexAndClaudeUsageCharts = true
+        let reloaded = testSettingsStore(suiteName: #function, userDefaults: defaults)
+        #expect(reloaded.showCodexAndClaudeUsageCharts)
+        reloaded.showCodexAndClaudeUsageCharts = false
+        #expect(!testSettingsStore(suiteName: #function, userDefaults: defaults).showCodexAndClaudeUsageCharts)
+    }
+
+    @Test
     func `optional and raw preferences round trip without boxed nil values`() {
         let defaults = InMemoryUserDefaults()
         let settings = testSettingsStore(suiteName: #function, userDefaults: defaults)

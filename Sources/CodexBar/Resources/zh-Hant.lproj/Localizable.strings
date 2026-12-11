@@ -369,6 +369,7 @@
 "language_korean" = "韓語";
 "language_italian" = "Italiano";
 "language_polish" = "Polski";
+"show_dock_icon_for_windows" = "開啟設定或更新視窗時在 Dock 中顯示圖像";
 "start_at_login_title" = "登入時啟動";
 "show_cost_summary_subtitle" = "讀取本機使用量記錄。在選單中顯示今天及所選歷史時段的費用。";
 "cost_summary_style_inline" = "僅內嵌";
@@ -487,6 +488,9 @@
 "merge_icons_subtitle" = "使用單一選單列圖示，並提供提供者切換器。";
 "merged_icon_style_title" = "合併圖示樣式";
 "merged_icon_style_subtitle" = "「切換」會依序輪流顯示各提供者；「堆疊」會同時顯示兩個提供者,各佔一行。";
+"Codex and Claude logos" = "並排顯示 Codex 和 Claude 標誌";
+"Alternating Codex and Claude logos" = "交替顯示 Codex 和 Claude 標誌";
+"merged_logo_meters_subtitle" = "每個標誌下的長條顯示剩餘百分比最低的額度。交替模式每 5 秒切換一次標誌。";
 "merged_icon_style_switcher" = "切換";
 "merged_icon_style_stacked" = "堆疊";
 "merge_icon_stacked_top_provider_title" = "上排";
@@ -503,6 +507,7 @@
 "workday_tick_appearance_high_contrast" = "高對比度";
 "show_provider_changelog_links_title" = "顯示提供者版本資訊連結";
 "highlight_menu_cards_on_hover_title" = "滑鼠停留時反白選單卡片";
+"show_codex_claude_usage_charts" = "顯示 Codex 和 Claude 的用量圖表";
 "show_credits_extra_usage_title" = "顯示額度 + 額外使用量";
 "show_credits_extra_usage_subtitle" = "顯示支援的供應商的額度和額外用量。";
 "multi_account_layout_title" = "多帳號版面配置";
@@ -1621,6 +1626,7 @@
 "Metric" = "指標";
 "Monitoring adds AWS charges" = "監測會增加 AWS 費用";
 "Monthly credit limit" = "每月額度上限";
+"Monthly cap" = "每月上限";
 "Most usable account" = "最適合使用的帳戶";
 "My AI subscriptions · all time" = "我的 AI 訂閱 · 全部時間";
 "My AI subscriptions · last %d days" = "我的 AI 訂閱 · 最近 %d 天";

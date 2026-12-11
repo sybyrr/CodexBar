@@ -80,6 +80,16 @@ struct MergedIconPresentationTests {
             .map(\.metric) == [.weeklyResetsIn])
     }
 
+    @Test(arguments: [MergedIconDisplayStyle.logoMeters, .alternatingLogoMeter])
+    func `logo meter modes require Codex and Claude and preserve their fixed order`(style: MergedIconDisplayStyle) {
+        let active = Self.presentation(providers: [.cursor, .claude, .codex], style: style)
+        #expect(active.effectiveStyle == style)
+        #expect(active.pairedProviders?.providers == [.codex, .claude])
+        #expect(active.stackedProviders == nil)
+        #expect(Self.presentation(providers: [.claude, .cursor], style: style).effectiveStyle == .switcher)
+        #expect(Self.presentation(iconStyle: .bars, style: style).pairedProviders == nil)
+    }
+
     private static func presentation(
         providers: [UsageProvider] = [.codex, .claude],
         top: UsageProvider? = nil,

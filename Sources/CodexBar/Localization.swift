@@ -197,14 +197,20 @@ func L(_ key: String, language: String) -> String {
     return codexBarLocalizedString(key, bundle: bundle, resourceBundle: resourceBundle)
 }
 
-/// Uses an explicit duration for Simplified Chinese quota surfaces while preserving the generic
+/// Uses an explicit duration for quota labels in supported languages while preserving the generic
 /// `Session` translation for conversations and other non-quota UI.
 func localizedSessionQuotaLabel(_ label: String, windowMinutes: Int?) -> String {
     let localizedLabel = L(label)
-    guard label == "Session",
-          localizedBundle().bundleURL.lastPathComponent.caseInsensitiveCompare("zh-Hans.lproj") == .orderedSame,
-          let windowMinutes
-    else { return localizedLabel }
+    guard label == "Session", let windowMinutes else { return localizedLabel }
+    let language = localizedBundle().bundleURL.deletingPathExtension().lastPathComponent.lowercased()
+    if language == "ko" {
+        switch windowMinutes {
+        case 5 * 60: return L("5-hour quota")
+        case 7 * 24 * 60: return L("Weekly")
+        default: return localizedLabel
+        }
+    }
+    guard language == "zh-hans" else { return localizedLabel }
 
     if windowMinutes == 7 * 24 * 60 {
         return L("Weekly")

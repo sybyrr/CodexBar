@@ -348,6 +348,7 @@
 "language_turkish" = "ترک چه";
 "language_italian" = "ایتالیانو";
 "language_polish" = "پولسکی";
+"show_dock_icon_for_windows" = "نمایش نماد در Dock هنگام باز شدن تنظیمات و به‌روزرسانی‌ها";
 "start_at_login_title" = "شروع از ورود";
 "show_cost_summary_subtitle" = "گزارش های استفاده محلی را می خواند. امروز نمایش داده می شود + پنجره تاریخچه انتخاب شده در منو.";
 "cost_summary_style_inline" = "فقط درون‌خطی";
@@ -494,6 +495,9 @@
 "merge_icons_subtitle" = "از یک آیکون نوار منو با یک تغییر دهنده ارائه دهنده استفاده کنید.";
 "merged_icon_style_title" = "سبک نماد ترکیبی";
 "merged_icon_style_subtitle" = "تعویض‌گر بین ارائه‌دهنده‌ها یکی‌یکی می‌چرخد؛ پشته‌ای دو ارائه‌دهنده را همزمان، هرکدام در یک ردیف، نمایش می‌دهد.";
+"Codex and Claude logos" = "نشان‌های Codex و Claude";
+"Alternating Codex and Claude logos" = "نمایش نوبتی نشان‌های Codex و Claude";
+"merged_logo_meters_subtitle" = "نوار زیر هر نشان کمترین درصد سهمیهٔ باقی‌مانده را نشان می‌دهد. در حالت نوبتی، نشان هر ۵ ثانیه تغییر می‌کند.";
 "merged_icon_style_switcher" = "تعویض‌گر";
 "merged_icon_style_stacked" = "پشته‌ای";
 "merge_icon_stacked_top_provider_title" = "ردیف بالا";
@@ -510,6 +514,7 @@
 "workday_tick_appearance_high_contrast" = "کنتراست بالا";
 "show_provider_changelog_links_title" = "لینک های تغییرات ارائه دهنده را نمایش دهید";
 "highlight_menu_cards_on_hover_title" = "برجسته‌کردن کارت‌های منو هنگام قرارگیری نشانگر";
+"show_codex_claude_usage_charts" = "نمایش نمودارهای مصرف Codex و Claude";
 "show_credits_extra_usage_title" = "نمایش اعتبارها + استفاده اضافی";
 "show_credits_extra_usage_subtitle" = "اعتبارها و استفادهٔ اضافی را برای ارائه‌دهندگان پشتیبانی‌شده نمایش دهید.";
 "multi_account_layout_title" = "چیدمان چندحسابی";
@@ -1620,6 +1625,7 @@
 "Metric" = "معیار";
 "Monitoring adds AWS charges" = "مانیتورینگ هزینه های AWS را اضافه می کند";
 "Monthly credit limit" = "محدودیت استفاده ماهانه اعتبارات";
+"Monthly cap" = "سقف ماهانه";
 "Most usable account" = "قابل استفاده ترین حساب";
 "My AI subscriptions · all time" = "اشتراک های AI من · کل تاریخچه";
 "My AI subscriptions · last %d days" = "اشتراک های AI من · آخرین روز %d";

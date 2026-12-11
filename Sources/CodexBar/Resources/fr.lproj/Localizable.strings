@@ -364,6 +364,7 @@
 "language_turkish" = "Türkçe";
 "language_indonesian" = "Indonésien";
 "language_polish" = "Polonais";
+"show_dock_icon_for_windows" = "Afficher l’icône dans le Dock pour les réglages et les mises à jour";
 "start_at_login_title" = "Lancer à l'ouverture de session";
 "show_cost_summary_subtitle" = "Lit les journaux d'utilisation locaux. Affiche le coût d'aujourd'hui et de la période sélectionnée dans le menu.";
 "cost_summary_style_inline" = "Intégré seulement";
@@ -488,6 +489,9 @@
 "merge_icons_subtitle" = "Utilisez une seule icône de barre de menu avec un sélecteur de fournisseur.";
 "merged_icon_style_title" = "Style d'icône combinée";
 "merged_icon_style_subtitle" = "Le sélecteur bascule entre les fournisseurs un par un ; Empilé affiche deux fournisseurs à la fois, chacun sur sa ligne.";
+"Codex and Claude logos" = "Logos de Codex et Claude";
+"Alternating Codex and Claude logos" = "Alterner les logos de Codex et Claude";
+"merged_logo_meters_subtitle" = "La barre de chaque logo indique le quota dont le pourcentage restant est le plus bas. En alternance, le logo change toutes les 5 secondes.";
 "merged_icon_style_switcher" = "Sélecteur";
 "merged_icon_style_stacked" = "Empilé";
 "merge_icon_stacked_top_provider_title" = "Ligne du haut";
@@ -504,6 +508,7 @@
 "workday_tick_appearance_high_contrast" = "Contraste élevé";
 "show_provider_changelog_links_title" = "Afficher les liens du journal des modifications du fournisseur";
 "highlight_menu_cards_on_hover_title" = "Mettre les cartes du menu en surbrillance au survol";
+"show_codex_claude_usage_charts" = "Afficher les graphiques d’utilisation de Codex et Claude";
 "show_credits_extra_usage_title" = "Afficher les crédits + utilisation supplémentaire";
 "show_credits_extra_usage_subtitle" = "Afficher les crédits et l’utilisation supplémentaire pour les fournisseurs compatibles.";
 "multi_account_layout_title" = "Disposition multi-comptes";
@@ -1615,6 +1620,7 @@
 "Metric" = "Indicateur";
 "Monitoring adds AWS charges" = "La surveillance ajoute des frais AWS";
 "Monthly credit limit" = "Limite d'utilisation mensuelle Crédits";
+"Monthly cap" = "Plafond mensuel";
 "Most usable account" = "Compte le plus utilisable";
 "My AI subscriptions · all time" = "Mes abonnements AI · historique complet";
 "My AI subscriptions · last %d days" = "Mes abonnements AI · les derniers jours %d";

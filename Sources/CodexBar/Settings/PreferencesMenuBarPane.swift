@@ -92,9 +92,15 @@ struct MenuBarPane: View {
                     selection: Binding(
                         get: { self.mergedIconPresentation.effectiveStyle },
                         set: { self.settings.mergedIconDisplayStyle = $0 }),
-                    options: MenuBarSettingsMenuOptions.mergedIconStyles,
+                    options: MenuBarSettingsMenuOptions.mergedIconStyles.filter {
+                        !$0.usesLogoMeters || self.mergedIconPresentation.supportsLogoMeters
+                    },
                     label: {
-                        SettingsRowLabel(L("merged_icon_style_title"), subtitle: L("merged_icon_style_subtitle"))
+                        SettingsRowLabel(
+                            L("merged_icon_style_title"),
+                            subtitle: self.mergedIconPresentation.logoMeterStyle == nil
+                                ? L("merged_icon_style_subtitle")
+                                : L("merged_logo_meters_subtitle"))
                     },
                     optionLabel: { style in
                         Text(style.label)
@@ -128,7 +134,7 @@ struct MenuBarPane: View {
                     .disabled(!self.settings.mergeIcons)
 
                 UnifiedIconSourcePicker(selection: self.$settings.unifiedIconSource)
-                    .disabled(!self.settings.mergeIcons || self.mergedIconPresentation.effectiveStyle == .stacked)
+                    .disabled(!self.settings.mergeIcons || self.mergedIconPresentation.effectiveStyle != .switcher)
 
                 self.overviewProviderRow
                     .disabled(!self.settings.mergeIcons)
